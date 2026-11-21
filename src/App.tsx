@@ -4,15 +4,14 @@ import { DynamicIslandDock, DockTab } from './components/AppleKeynote/DynamicIsl
 import { AboutSlidePage } from './components/AppleKeynote/AboutSlidePage';
 import { ExperienceSlidePage } from './components/AppleKeynote/ExperienceSlidePage';
 import { ContactSlidePage } from './components/AppleKeynote/ContactSlidePage';
-import { ResumeModal } from './components/ResumeModal';
-import { RESUME_DATA } from './data/resumeData';
+import { ResumeSlidePage } from './components/AppleKeynote/ResumeSlidePage';
 
 export function App() {
   const [activeDockTab, setActiveDockTab] = useState<DockTab>('work');
   const [isAboutSlideOpen, setIsAboutSlideOpen] = useState(false);
   const [isExperienceSlideOpen, setIsExperienceSlideOpen] = useState(false);
   const [isContactSlideOpen, setIsContactSlideOpen] = useState(false);
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [isResumeSlideOpen, setIsResumeSlideOpen] = useState(false);
 
   const handleSelectDockTab = (tab: DockTab) => {
     setActiveDockTab(tab);
@@ -20,21 +19,28 @@ export function App() {
       setIsAboutSlideOpen(false);
       setIsExperienceSlideOpen(false);
       setIsContactSlideOpen(false);
+      setIsResumeSlideOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (tab === 'about') {
       setIsExperienceSlideOpen(false);
       setIsContactSlideOpen(false);
+      setIsResumeSlideOpen(false);
       setIsAboutSlideOpen(true);
     } else if (tab === 'experience') {
       setIsAboutSlideOpen(false);
       setIsContactSlideOpen(false);
+      setIsResumeSlideOpen(false);
       setIsExperienceSlideOpen(true);
     } else if (tab === 'contact') {
       setIsAboutSlideOpen(false);
       setIsExperienceSlideOpen(false);
+      setIsResumeSlideOpen(false);
       setIsContactSlideOpen(true);
     } else if (tab === 'resume') {
-      setIsResumeOpen(true);
+      setIsAboutSlideOpen(false);
+      setIsExperienceSlideOpen(false);
+      setIsContactSlideOpen(false);
+      setIsResumeSlideOpen(true);
     }
   };
 
@@ -53,12 +59,17 @@ export function App() {
     setActiveDockTab('work');
   };
 
+  const handleCloseResumeSlide = () => {
+    setIsResumeSlideOpen(false);
+    setActiveDockTab('work');
+  };
+
   return (
     <div className="w-full min-h-screen bg-[#0A0A0A] text-white selection:bg-white/20 selection:text-white relative overflow-x-hidden">
       {/* Full-Height Hero Section */}
       <HeroSection />
 
-      {/* Slide-in About Page (02 / ABOUT PRIYANSH) */}
+      {/* Slide-in About Page */}
       <AboutSlidePage
         isOpen={isAboutSlideOpen}
         onClose={handleCloseAboutSlide}
@@ -72,46 +83,43 @@ export function App() {
           setIsContactSlideOpen(true);
           setActiveDockTab('contact');
         }}
-        onOpenResumeModal={() => setIsResumeOpen(true)}
+        onOpenResumeModal={() => {
+          setIsAboutSlideOpen(false);
+          setIsResumeSlideOpen(true);
+          setActiveDockTab('resume');
+        }}
       />
 
-      {/* Slide-in Experience Page (03 / TRACK RECORD & EMPLOYMENT) */}
+      {/* Slide-in Experience Page */}
       <ExperienceSlidePage
         isOpen={isExperienceSlideOpen}
         onClose={handleCloseExperienceSlide}
         onNavigateTab={(tab) => handleSelectDockTab(tab)}
       />
 
-      {/* Slide-in Contact Page (04 / GET IN TOUCH) */}
+      {/* Slide-in Contact Page */}
       <ContactSlidePage
         isOpen={isContactSlideOpen}
         onClose={handleCloseContactSlide}
         onNavigateTab={(tab) => handleSelectDockTab(tab)}
-        onOpenResumeModal={() => setIsResumeOpen(true)}
+        onOpenResumeModal={() => {
+          setIsContactSlideOpen(false);
+          setIsResumeSlideOpen(true);
+          setActiveDockTab('resume');
+        }}
+      />
+
+      {/* Slide-in Resume Page (05 / CURRICULUM VITAE) */}
+      <ResumeSlidePage
+        isOpen={isResumeSlideOpen}
+        onClose={handleCloseResumeSlide}
+        onNavigateTab={(tab) => handleSelectDockTab(tab)}
       />
 
       {/* Apple Layout Floating Dynamic Island Dock (Footer) */}
       <DynamicIslandDock
         activeTab={activeDockTab}
         onSelectTab={handleSelectDockTab}
-      />
-
-      {/* Resume Modal */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => {
-          setIsResumeOpen(false);
-          setActiveDockTab(
-            isContactSlideOpen
-              ? 'contact'
-              : isExperienceSlideOpen
-              ? 'experience'
-              : isAboutSlideOpen
-              ? 'about'
-              : 'work'
-          );
-        }}
-        resumeData={RESUME_DATA}
       />
     </div>
   );

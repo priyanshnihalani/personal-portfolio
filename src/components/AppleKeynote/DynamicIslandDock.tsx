@@ -70,13 +70,16 @@ export const DynamicIslandDock: React.FC<DynamicIslandDockProps> = ({
           Contact
         </button>
 
-        {/* [ Resume ↗ ] Accent Button */}
+        {/* [ Resume ] */}
         <button
           onClick={() => handleTabClick('resume')}
-          className="ml-1 px-3 sm:px-4 py-2 rounded-full font-semibold bg-white/[0.08] hover:bg-white/[0.16] text-white border border-white/[0.1] transition-all duration-200 flex items-center gap-1 shadow-sm cursor-pointer"
+          className={`px-3.5 sm:px-4 py-2 rounded-full font-medium transition-all duration-200 cursor-pointer ${
+            activeTab === 'resume'
+              ? 'bg-white text-black shadow-md font-semibold'
+              : 'text-[#86868B] hover:text-white hover:bg-white/[0.06]'
+          }`}
         >
-          <span>Resume</span>
-          <ArrowUpRight className="w-3 h-3 text-[#2997FF]" />
+          Resume
         </button>
       </nav>
     </div>
