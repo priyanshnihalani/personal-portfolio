@@ -1,126 +1,104 @@
-import React, { useState } from 'react';
-import { HeroSection } from './components/HeroSection';
-import { DynamicIslandDock, DockTab } from './components/AppleKeynote/DynamicIslandDock';
-import { AboutSlidePage } from './components/AppleKeynote/AboutSlidePage';
-import { ExperienceSlidePage } from './components/AppleKeynote/ExperienceSlidePage';
-import { ContactSlidePage } from './components/AppleKeynote/ContactSlidePage';
-import { ResumeSlidePage } from './components/AppleKeynote/ResumeSlidePage';
+import React, { useState, useEffect } from 'react';
+import { HeroDeckSection } from './components/WalletDeck/HeroDeckSection';
+import { Card1Work } from './components/WalletDeck/Card1Work';
+import { Card2About } from './components/WalletDeck/Card2About';
+import { Card3Experience } from './components/WalletDeck/Card3Experience';
+import { Card4ContactResume } from './components/WalletDeck/Card4ContactResume';
+import { DeckDock, DeckTab } from './components/WalletDeck/DeckDock';
 
 export function App() {
-  const [activeDockTab, setActiveDockTab] = useState<DockTab>('work');
-  const [isAboutSlideOpen, setIsAboutSlideOpen] = useState(false);
-  const [isExperienceSlideOpen, setIsExperienceSlideOpen] = useState(false);
-  const [isContactSlideOpen, setIsContactSlideOpen] = useState(false);
-  const [isResumeSlideOpen, setIsResumeSlideOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<DeckTab>('home');
 
-  const handleSelectDockTab = (tab: DockTab) => {
-    setActiveDockTab(tab);
-    if (tab === 'work') {
-      setIsAboutSlideOpen(false);
-      setIsExperienceSlideOpen(false);
-      setIsContactSlideOpen(false);
-      setIsResumeSlideOpen(false);
+  const handleSelectTab = (tab: DeckTab) => {
+    setActiveTab(tab);
+    if (tab === 'home') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (tab === 'work') {
+      const el = document.getElementById('section-work');
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
     } else if (tab === 'about') {
-      setIsExperienceSlideOpen(false);
-      setIsContactSlideOpen(false);
-      setIsResumeSlideOpen(false);
-      setIsAboutSlideOpen(true);
+      const el = document.getElementById('section-about');
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 120;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
     } else if (tab === 'experience') {
-      setIsAboutSlideOpen(false);
-      setIsContactSlideOpen(false);
-      setIsResumeSlideOpen(false);
-      setIsExperienceSlideOpen(true);
+      const el = document.getElementById('section-experience');
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 160;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
     } else if (tab === 'contact') {
-      setIsAboutSlideOpen(false);
-      setIsExperienceSlideOpen(false);
-      setIsResumeSlideOpen(false);
-      setIsContactSlideOpen(true);
+      const el = document.getElementById('section-contact');
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 200;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
     } else if (tab === 'resume') {
-      setIsAboutSlideOpen(false);
-      setIsExperienceSlideOpen(false);
-      setIsContactSlideOpen(false);
-      setIsResumeSlideOpen(true);
+      const el = document.getElementById('section-resume');
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 200;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
     }
   };
 
-  const handleCloseAboutSlide = () => {
-    setIsAboutSlideOpen(false);
-    setActiveDockTab('work');
+  const handleScrollToDeck = () => {
+    handleSelectTab('work');
   };
 
-  const handleCloseExperienceSlide = () => {
-    setIsExperienceSlideOpen(false);
-    setActiveDockTab('work');
-  };
+  // Scroll spy to update active pill highlight based on visible card
+  useEffect(() => {
+    const handleScroll = () => {
+      const cards: { id: string; tab: DeckTab }[] = [
+        { id: 'section-contact', tab: 'contact' },
+        { id: 'section-experience', tab: 'experience' },
+        { id: 'section-about', tab: 'about' },
+        { id: 'section-work', tab: 'work' },
+        { id: 'section-hero', tab: 'home' },
+      ];
 
-  const handleCloseContactSlide = () => {
-    setIsContactSlideOpen(false);
-    setActiveDockTab('work');
-  };
+      for (const card of cards) {
+        const el = document.getElementById(card.id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 250) {
+            setActiveTab(card.tab);
+            break;
+          }
+        }
+      }
+    };
 
-  const handleCloseResumeSlide = () => {
-    setIsResumeSlideOpen(false);
-    setActiveDockTab('work');
-  };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <div className="w-full min-h-screen bg-[#0A0A0A] text-white selection:bg-white/20 selection:text-white relative overflow-x-hidden">
-      {/* Full-Height Hero Section */}
-      <HeroSection />
+    <div className="w-full min-h-screen bg-[#000000] text-white selection:bg-white/20 selection:text-white relative">
+      {/* The 5-Card Stacking Deck (Including Hero Section as Card 0) */}
+      <main className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-48 pt-6">
+        {/* Card 0: Hero / Identity (sticky top: 30px | #0A0A0E) */}
+        <HeroDeckSection onScrollToDeck={handleScrollToDeck} />
 
-      {/* Slide-in About Page */}
-      <AboutSlidePage
-        isOpen={isAboutSlideOpen}
-        onClose={handleCloseAboutSlide}
-        onOpenExperienceModal={() => {
-          setIsAboutSlideOpen(false);
-          setIsExperienceSlideOpen(true);
-          setActiveDockTab('experience');
-        }}
-        onOpenContactModal={() => {
-          setIsAboutSlideOpen(false);
-          setIsContactSlideOpen(true);
-          setActiveDockTab('contact');
-        }}
-        onOpenResumeModal={() => {
-          setIsAboutSlideOpen(false);
-          setIsResumeSlideOpen(true);
-          setActiveDockTab('resume');
-        }}
-      />
+        {/* Card 1: Featured Work (sticky top: 70px | #111115) */}
+        <Card1Work />
 
-      {/* Slide-in Experience Page */}
-      <ExperienceSlidePage
-        isOpen={isExperienceSlideOpen}
-        onClose={handleCloseExperienceSlide}
-        onNavigateTab={(tab) => handleSelectDockTab(tab)}
-      />
+        {/* Card 2: About Me (sticky top: 110px | #14141A) */}
+        <Card2About />
 
-      {/* Slide-in Contact Page */}
-      <ContactSlidePage
-        isOpen={isContactSlideOpen}
-        onClose={handleCloseContactSlide}
-        onNavigateTab={(tab) => handleSelectDockTab(tab)}
-        onOpenResumeModal={() => {
-          setIsContactSlideOpen(false);
-          setIsResumeSlideOpen(true);
-          setActiveDockTab('resume');
-        }}
-      />
+        {/* Card 3: Experience Ledger (sticky top: 150px | #181820) */}
+        <Card3Experience />
 
-      {/* Slide-in Resume Page (05 / CURRICULUM VITAE) */}
-      <ResumeSlidePage
-        isOpen={isResumeSlideOpen}
-        onClose={handleCloseResumeSlide}
-        onNavigateTab={(tab) => handleSelectDockTab(tab)}
-      />
+        {/* Card 4: Get In Touch & Resume (sticky top: 190px | #1D1D26) */}
+        <Card4ContactResume />
+      </main>
 
-      {/* Apple Layout Floating Dynamic Island Dock (Footer) */}
-      <DynamicIslandDock
-        activeTab={activeDockTab}
-        onSelectTab={handleSelectDockTab}
-      />
+      {/* Persistent Floating Bottom Dock */}
+      <DeckDock activeTab={activeTab} onSelectTab={handleSelectTab} />
     </div>
   );
 }
