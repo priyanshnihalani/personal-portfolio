@@ -105,27 +105,27 @@ export const HeroDeckSection: React.FC<HeroDeckSectionProps> = () => {
       className="sticky z-0 w-full rounded-[28px] sm:rounded-[32px] bg-[#0A0A0E] border border-white/[0.08] shadow-[0_-25px_50px_rgba(0,0,0,0.85)] p-6 sm:p-10 mb-24 transition-transform duration-300 min-h-[85vh] flex flex-col justify-center items-center overflow-hidden relative"
     >
       {/* ============================================================ */}
-      {/* BACKGROUND TORCH LIGHT / SPOTLIGHT ILLUMINATION              */}
+      {/* PURE WHITE TORCH LIGHT / MONOCHROME SPOTLIGHT ILLUMINATION   */}
       {/* ============================================================ */}
       
-      {/* 1. Static Ethereal Ambient Glow (Deep indigo & violet core) */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] sm:w-[850px] h-[400px] sm:h-[500px] bg-gradient-to-r from-blue-600/20 via-purple-600/25 to-cyan-500/15 blur-[130px] rounded-full pointer-events-none -z-10" />
+      {/* 1. Static Ambient Pure White Glow (Centered Core Spotlight) */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] sm:w-[900px] h-[420px] sm:h-[520px] bg-white/[0.08] blur-[140px] rounded-full pointer-events-none -z-10" />
 
-      {/* 2. Interactive Flashlight / Torch Light (Tracks cursor beam across the letters) */}
+      {/* 2. Interactive Pure White Torch Beam (Tracks cursor with white specular illumination) */}
       <div
-        className="absolute inset-0 pointer-events-none transition-opacity duration-500 -z-10"
+        className="absolute inset-0 pointer-events-none transition-opacity duration-300 -z-10"
         style={{
           background: isHovered
-            ? `radial-gradient(circle 480px at ${torchPos.x}% ${torchPos.y}%, rgba(255, 255, 255, 0.14) 0%, rgba(66, 133, 244, 0.20) 25%, rgba(147, 51, 234, 0.12) 50%, transparent 75%)`
-            : `radial-gradient(circle 550px at 50% 50%, rgba(255, 255, 255, 0.08) 0%, rgba(66, 133, 244, 0.15) 35%, rgba(147, 51, 234, 0.08) 60%, transparent 80%)`,
+            ? `radial-gradient(circle 500px at ${torchPos.x}% ${torchPos.y}%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.10) 30%, rgba(255, 255, 255, 0.03) 55%, transparent 75%)`
+            : `radial-gradient(circle 600px at 50% 50%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 35%, rgba(255, 255, 255, 0.02) 60%, transparent 80%)`,
         }}
       />
 
-      {/* 3. Subtle Concentric Lens Ring */}
+      {/* 3. Subtle Pure White Specular Lens Ring */}
       <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[360px] rounded-full border border-white/[0.04] pointer-events-none -z-10"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[360px] rounded-full border border-white/[0.05] pointer-events-none -z-10"
         style={{
-          boxShadow: 'inset 0 0 80px rgba(66, 133, 244, 0.08)'
+          boxShadow: 'inset 0 0 100px rgba(255, 255, 255, 0.05)'
         }}
       />
 
