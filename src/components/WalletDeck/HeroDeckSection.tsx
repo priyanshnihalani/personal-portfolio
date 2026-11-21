@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { sound } from '../../utils/soundEngine';
-import { ArrowDown } from 'lucide-react';
 
 interface SlicedTextLineProps {
   text: string;
@@ -70,10 +69,13 @@ const SlicedTextLine: React.FC<SlicedTextLineProps> = ({
 };
 
 interface HeroDeckSectionProps {
-  onScrollToDeck: () => void;
+  onScrollToDeck?: () => void;
 }
 
-export const HeroDeckSection: React.FC<HeroDeckSectionProps> = ({ onScrollToDeck }) => {
+export const HeroDeckSection: React.FC<HeroDeckSectionProps> = () => {
+  const [torchPos, setTorchPos] = useState({ x: 50, y: 50 });
+  const [isHovered, setIsHovered] = useState(false);
+
   useEffect(() => {
     const timer = setTimeout(() => {
       sound.playPing(720, 0.12);
@@ -81,32 +83,57 @@ export const HeroDeckSection: React.FC<HeroDeckSectionProps> = ({ onScrollToDeck
     return () => clearTimeout(timer);
   }, []);
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setTorchPos({ x, y });
+    setIsHovered(true);
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    setTorchPos({ x: 50, y: 50 });
+  };
+
   return (
     <div
       id="section-hero"
       style={{ top: '30px' }}
-      className="sticky z-0 w-full rounded-[28px] sm:rounded-[32px] bg-[#0A0A0E] border border-white/[0.08] shadow-[0_-25px_50px_rgba(0,0,0,0.85)] p-6 sm:p-10 mb-24 transition-transform duration-300 min-h-[85vh] flex flex-col justify-between overflow-hidden"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="sticky z-0 w-full rounded-[28px] sm:rounded-[32px] bg-[#0A0A0E] border border-white/[0.08] shadow-[0_-25px_50px_rgba(0,0,0,0.85)] p-6 sm:p-10 mb-24 transition-transform duration-300 min-h-[85vh] flex flex-col justify-center items-center overflow-hidden relative"
     >
-      {/* Ambient background glow inside card */}
-      <div className="absolute inset-0 bg-radial-gradient from-white/[0.04] via-transparent to-transparent pointer-events-none" />
+      {/* ============================================================ */}
+      {/* BACKGROUND TORCH LIGHT / SPOTLIGHT ILLUMINATION              */}
+      {/* ============================================================ */}
+      
+      {/* 1. Static Ethereal Ambient Glow (Deep indigo & violet core) */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] sm:w-[850px] h-[400px] sm:h-[500px] bg-gradient-to-r from-blue-600/20 via-purple-600/25 to-cyan-500/15 blur-[130px] rounded-full pointer-events-none -z-10" />
 
-      {/* 40px Top Header Tab Area (Remains permanently visible at top: 30px when other cards stack) */}
-      <div className="h-10 flex items-center justify-between border-b border-white/[0.06] pb-3 mb-6 select-none z-10">
-        <div className="flex items-center gap-2.5">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-xs font-mono uppercase tracking-widest text-white/90 font-bold">
-            00 / PRIYANSH NIHALANI
-          </span>
-          <span className="text-[#6E6E73] text-xs font-mono hidden sm:inline">• FULL-STACK ENGINEER</span>
-        </div>
-        <div className="text-xs font-mono text-[#A1A1A6] hidden sm:inline">
-          AVAILABLE FOR ROLES • BANTVA, GUJARAT
-        </div>
-      </div>
+      {/* 2. Interactive Flashlight / Torch Light (Tracks cursor beam across the letters) */}
+      <div
+        className="absolute inset-0 pointer-events-none transition-opacity duration-500 -z-10"
+        style={{
+          background: isHovered
+            ? `radial-gradient(circle 480px at ${torchPos.x}% ${torchPos.y}%, rgba(255, 255, 255, 0.14) 0%, rgba(66, 133, 244, 0.20) 25%, rgba(147, 51, 234, 0.12) 50%, transparent 75%)`
+            : `radial-gradient(circle 550px at 50% 50%, rgba(255, 255, 255, 0.08) 0%, rgba(66, 133, 244, 0.15) 35%, rgba(147, 51, 234, 0.08) 60%, transparent 80%)`,
+        }}
+      />
 
-      {/* Main Massive Viewport-Filling Typography */}
-      <div className="w-full flex-1 flex flex-col justify-center items-center text-center max-w-[94vw] mx-auto z-10 my-auto py-4">
-        <h1 className="w-full flex flex-col justify-center items-center font-black tracking-[-0.04em] uppercase leading-[0.82] text-[15vw] sm:text-[16vw] md:text-[17vw] lg:text-[18vw]">
+      {/* 3. Subtle Concentric Lens Ring */}
+      <div 
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[360px] rounded-full border border-white/[0.04] pointer-events-none -z-10"
+        style={{
+          boxShadow: 'inset 0 0 80px rgba(66, 133, 244, 0.08)'
+        }}
+      />
+
+      {/* ============================================================ */}
+      {/* MAIN VIEWPORT-FILLING TYPOGRAPHY                             */}
+      {/* ============================================================ */}
+      <div className="w-full flex flex-col justify-center items-center text-center max-w-full px-2 sm:px-4 mx-auto z-10 my-auto py-2 overflow-visible">
+        <h1 className="w-full flex flex-col justify-center items-center font-black tracking-[-0.04em] uppercase leading-[0.82] text-[clamp(3.1rem,9.6vw,8.4rem)] xl:text-[9.4rem] 2xl:text-[10.2rem]">
           <SlicedTextLine
             text="PRIYANSH"
             delay="0.1s"
@@ -116,24 +143,9 @@ export const HeroDeckSection: React.FC<HeroDeckSectionProps> = ({ onScrollToDeck
             text="NIHALANI"
             delay="0.26s"
             color="text-white/95"
-            className="mt-[-0.08em]"
+            className="mt-[-0.06em]"
           />
         </h1>
-      </div>
-
-      {/* Bottom Footer Row of Hero Card */}
-      <div className="pt-4 flex items-center justify-between border-t border-white/[0.06] text-xs font-mono text-[#86868B] select-none z-10">
-        <button
-          onClick={() => {
-            sound.playPop(520, 0.05);
-            onScrollToDeck();
-          }}
-          className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors cursor-pointer group"
-        >
-          <span>SCROLL TO REVEAL DECK</span>
-          <ArrowDown className="w-3.5 h-3.5 text-white/70 group-hover:translate-y-0.5 transition-transform" />
-        </button>
-        <span className="text-[#6E6E73]">5 STACKED CARDS</span>
       </div>
     </div>
   );

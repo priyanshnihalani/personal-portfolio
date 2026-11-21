@@ -9,18 +9,8 @@ export const Card1Work: React.FC = () => {
       style={{ top: '70px' }}
       className="sticky z-10 w-full rounded-[28px] sm:rounded-[32px] bg-[#111115] border border-white/[0.08] shadow-[0_-25px_50px_rgba(0,0,0,0.85)] p-6 sm:p-10 mb-24 transition-transform duration-300 min-h-[82vh] flex flex-col justify-between"
     >
-      {/* 40px Top Header Tab Area (Remains visible when Card 2 stacks over it) */}
-      <div className="h-10 flex items-center justify-between border-b border-white/[0.06] pb-3 mb-6 select-none">
-        <span className="text-xs font-mono uppercase tracking-widest text-[#6E6E73] font-semibold">
-          01 / FLAGSHIP WORK
-        </span>
-        <span className="text-[11px] font-mono text-[#86868B] hidden sm:inline">
-          3 SYSTEMS DELIVERED
-        </span>
-      </div>
-
       {/* Main Headline */}
-      <div className="space-y-3 mb-8">
+      <div className="space-y-3 mb-8 pt-2">
         <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-white tracking-[-0.03em] leading-tight font-sans">
           Systems Engineered from Ground Zero.
         </h2>
