@@ -89,3 +89,54 @@
 .animate-steam {
   animation: steamRise 2s infinite ease-in-out;
 }
+
+/* Brutalist Sliced Kinetic Typography Keyframes */
+@keyframes sliceJointTop {
+  0% {
+    transform: translate3d(-180px, -3px, 0) skewX(-4deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(14px, -3px, 0) skewX(1deg);
+  }
+  82% {
+    transform: translate3d(-5px, -3px, 0) skewX(-0.4deg);
+  }
+  94% {
+    transform: translate3d(2px, -3px, 0) skewX(0.1deg);
+  }
+  100% {
+    transform: translate3d(0, -3px, 0) skewX(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes sliceJointBottom {
+  0% {
+    transform: translate3d(180px, 3px, 0) skewX(4deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(-14px, 3px, 0) skewX(-1deg);
+  }
+  82% {
+    transform: translate3d(5px, 3px, 0) skewX(0.4deg);
+  }
+  94% {
+    transform: translate3d(-2px, 3px, 0) skewX(-0.1deg);
+  }
+  100% {
+    transform: translate3d(0, 3px, 0) skewX(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-slice-top {
+  animation: sliceJointTop 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slice-bottom {
+  animation: sliceJointBottom 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
