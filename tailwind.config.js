@@ -8,6 +8,21 @@ export default {
   theme: {
     extend: {
       colors: {
+        apple: {
+          bg: '#0A0A0A',
+          card: '#161618',
+          cardHover: '#1C1C1F',
+          dock: '#1C1C1E',
+          muted: '#86868B',
+          lightMuted: '#A1A1A6',
+          border: 'rgba(255, 255, 255, 0.08)',
+          borderHover: 'rgba(255, 255, 255, 0.16)',
+          pillBg: 'rgba(255, 255, 255, 0.06)',
+          accentBlue: '#2997FF',
+          accentGreen: '#30D158',
+          accentOrange: '#FF9F0A',
+          accentPurple: '#BF5AF2',
+        },
         google: {
           blue: '#4285F4',
           red: '#EA4335',
@@ -24,38 +39,41 @@ export default {
           darkBorder: '#5F6368',
         }
       },
+      borderRadius: {
+        'apple-card': '28px',
+        'apple-dock': '9999px',
+      },
       fontFamily: {
-        sans: ['"Google Sans"', '"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sf: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'sans-serif'],
         doodle: ['"Comic Sans MS"', '"Chalkboard SE"', '"Caveat"', 'cursive', 'sans-serif'],
-        mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace'],
+        mono: ['"SF Mono"', '"JetBrains Mono"', '"Fira Code"', 'monospace'],
       },
       keyframes: {
-        bounceSubtle: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-6px)' },
-        },
-        wiggle: {
-          '0%, 100%': { transform: 'rotate(-3deg)' },
-          '50%': { transform: 'rotate(3deg)' },
-        },
-        float: {
+        floatCard: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
+          '50%': { transform: 'translateY(-8px)' },
         },
-        pulseGlow: {
-          '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
-          '50%': { opacity: '1', transform: 'scale(1.08)' },
+        glowPulse: {
+          '0%, 100%': { opacity: '0.4', filter: 'blur(20px)' },
+          '50%': { opacity: '0.8', filter: 'blur(30px)' },
         },
-        drawBeam: {
-          '0%': { strokeDashoffset: '100' },
-          '100%': { strokeDashoffset: '0' },
+        packetFlow: {
+          '0%': { transform: 'translateX(0) scale(0.8)', opacity: '0' },
+          '30%': { opacity: '1' },
+          '70%': { opacity: '1' },
+          '100%': { transform: 'translateX(140px) scale(0.8)', opacity: '0' },
+        },
+        radarScan: {
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
         }
       },
       animation: {
-        'bounce-subtle': 'bounceSubtle 2s infinite ease-in-out',
-        'wiggle': 'wiggle 0.5s ease-in-out infinite',
-        'float': 'float 3s ease-in-out infinite',
-        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+        'float-card': 'floatCard 4s ease-in-out infinite',
+        'glow-pulse': 'glowPulse 3s ease-in-out infinite',
+        'packet-flow': 'packetFlow 1.8s infinite cubic-bezier(0.4, 0, 0.2, 1)',
+        'radar-scan': 'radarScan 4s linear infinite',
       }
     },
   },

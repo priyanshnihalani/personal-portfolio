@@ -6,12 +6,14 @@ interface NavbarProps {
   isDarkMode: boolean;
   onToggleTheme: () => void;
   onOpenResumeModal: () => void;
+  onToggleAesthetic?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   isDarkMode,
   onToggleTheme,
   onOpenResumeModal,
+  onToggleAesthetic,
 }) => {
   const [isMuted, setIsMuted] = useState(sound.getMuted());
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -108,6 +110,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
+            {/* Switch to Apple Keynote Showcase */}
+            {onToggleAesthetic && (
+              <button
+                onClick={() => {
+                  sound.playPop(520, 0.08);
+                  onToggleAesthetic();
+                }}
+                className="bg-black hover:bg-gray-800 text-white dark:bg-white dark:hover:bg-gray-200 dark:text-black px-3.5 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-all cursor-pointer"
+                title="Switch to Apple Keynote Showcase"
+              >
+                <span> Keynote View</span>
+              </button>
+            )}
+
             {/* Download Resume Pill Button */}
             <button
               onClick={() => {
@@ -139,6 +155,15 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
+
+          {onToggleAesthetic && (
+            <button
+              onClick={onToggleAesthetic}
+              className="px-2.5 py-1.5 rounded-full bg-black text-white dark:bg-white dark:text-black text-[11px] font-bold"
+            >
+               Keynote
+            </button>
+          )}
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
