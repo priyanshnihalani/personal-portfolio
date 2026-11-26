@@ -5,6 +5,7 @@ import { VisualRecon } from '../AppleKeynote/VisualRecon';
 import { VisualSanchaya } from '../AppleKeynote/VisualSanchaya';
 import { VisualProfiliio } from '../AppleKeynote/VisualProfiliio';
 import { VisualAutoOps } from '../AppleKeynote/VisualAutoOps';
+import { FooterWordmark } from './FooterWordmark';
 
 interface ProjectsViewProps {
   onOpenWriting: (chapterIndex?: number) => void;
@@ -403,12 +404,8 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
           </a>
         </div>
 
-        {/* Giant Bottom Typography (Priyansh Nihalani, filling the bottom width) */}
-        <div className="w-full text-center overflow-hidden select-none pt-4">
-          <div className="text-6xl sm:text-8xl md:text-9xl lg:text-[140px] xl:text-[185px] 2xl:text-[225px] 3xl:text-[280px] 4xl:text-[340px] 5xl:text-[400px] font-black tracking-tighter text-neutral-900 dark:text-white uppercase leading-none opacity-90 hover:opacity-100 transition-opacity whitespace-nowrap">
-            Priyansh Nihalani
-          </div>
-        </div>
+        {/* Giant Bottom Typography (Priyansh Nihalani, liquid full-width SVG) */}
+        <FooterWordmark />
       </footer>
 
     </div>

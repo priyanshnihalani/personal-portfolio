@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { sound } from '../../utils/soundEngine';
 import { Code2, Terminal, Radio, Sparkles, Building2, GraduationCap, MapPin, Globe, Languages, CheckCircle2 } from 'lucide-react';
+import { FooterWordmark } from './FooterWordmark';
 
 interface AboutViewProps {
   onOpenContact: () => void;
@@ -359,12 +360,8 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenContact }) => {
           </a>
         </div>
 
-        {/* Giant Bottom Typography (Lucas Lima style matching Image 1) */}
-        <div className="w-full text-center overflow-hidden select-none pt-4">
-          <div className="text-6xl sm:text-8xl md:text-9xl lg:text-[140px] xl:text-[185px] 2xl:text-[225px] 3xl:text-[280px] 4xl:text-[340px] 5xl:text-[400px] font-black tracking-tighter text-neutral-900 dark:text-white uppercase leading-none opacity-90 hover:opacity-100 transition-opacity whitespace-nowrap">
-            Priyansh Nihalani
-          </div>
-        </div>
+        {/* Giant Bottom Typography (Liquid Full-Width SVG) */}
+        <FooterWordmark />
       </footer>
 
     </div>
