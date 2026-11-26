@@ -1,89 +1,132 @@
 import React from 'react';
-import { Package } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ShieldCheck, Wifi, Radio, HardDrive, Cpu } from 'lucide-react';
 
 export const VisualSanchaya: React.FC = () => {
   return (
-    <div className="relative w-full h-64 sm:h-72 flex items-center justify-center select-none overflow-hidden rounded-2xl bg-gradient-to-b from-[#18201C]/80 via-[#151A18]/50 to-transparent">
-      {/* Ambient background green/teal glow */}
-      <div className="absolute w-48 h-48 rounded-full bg-emerald-500/15 blur-3xl animate-glow-pulse pointer-events-none"></div>
+    <div className="relative w-full min-h-[280px] p-4 sm:p-5 flex flex-col justify-between select-none overflow-hidden rounded-2xl bg-[#0B1015] border border-white/[0.08] shadow-2xl text-left">
+      {/* Ambient background soft glow */}
+      <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-cyan-600/10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-emerald-600/10 blur-3xl pointer-events-none" />
 
-      {/* Main Container */}
-      <div className="relative w-full max-w-[320px] flex items-center justify-between px-3">
-        {/* Left Laptop (Sender - Peer A) */}
-        <div className="relative z-10 flex flex-col items-center transform transition-transform group-hover:-translate-x-1 duration-300">
-          {/* Laptop Screen */}
-          <div className="w-24 h-16 bg-[#1B1D22] border border-white/20 rounded-t-lg p-1.5 shadow-2xl relative flex flex-col justify-between">
-            {/* Screen Content */}
-            <div className="flex items-center justify-between border-b border-white/10 pb-1">
-              <span className="text-[7px] font-mono text-emerald-400 font-semibold">PEER A</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-            </div>
-            <div className="space-y-1">
-              <div className="w-full h-1 bg-white/20 rounded-full"></div>
-              <div className="w-3/4 h-1 bg-emerald-500/40 rounded-full"></div>
-            </div>
-            <div className="text-[7px] font-mono text-white/50 text-right">0 EGRESS</div>
+      {/* Top Application Header Bar */}
+      <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] pb-3 mb-3">
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-neutral-600/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-neutral-600/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-neutral-600/80" />
           </div>
-          {/* Laptop Base */}
-          <div className="w-30 h-2 bg-[#2D3139] rounded-b-md border-t border-white/10 shadow-md"></div>
-          <div className="w-8 h-1 bg-[#1E2024] rounded-b-sm"></div>
+          <span className="text-xs font-mono text-neutral-400 ml-2 hidden sm:inline">
+            sanchaya.mesh/p2p-telemetry
+          </span>
         </div>
 
-        {/* Laser Data Packet Stream Between Laptops */}
-        <div className="flex-1 mx-2 relative h-16 flex items-center justify-center">
-          {/* Arc path SVG */}
-          <svg className="w-full h-12 overflow-visible" viewBox="0 0 100 40">
-            <defs>
-              <linearGradient id="beamGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#10B981" stopOpacity="0.8" />
-                <stop offset="50%" stopColor="#34D399" stopOpacity="1" />
-                <stop offset="100%" stopColor="#059669" stopOpacity="0.8" />
-              </linearGradient>
-            </defs>
-
-            {/* Glowing trajectory line */}
-            <path
-              d="M 5 25 Q 50 2 95 25"
-              fill="none"
-              stroke="url(#beamGradient)"
-              strokeWidth="2.5"
-              strokeDasharray="4 3"
-              className="opacity-70"
-            />
-          </svg>
-
-          {/* Flying Data Packet / File Capsule */}
-          <div className="absolute top-1/2 -translate-y-1/2 bg-[#0D1F18] border border-emerald-400/60 rounded-full px-2 py-0.5 shadow-lg shadow-emerald-500/30 flex items-center gap-1.5 animate-pulse">
-            <Package className="w-2.5 h-2.5 text-emerald-300" />
-            <span className="text-[8px] font-mono font-bold text-emerald-300">P2P DATA</span>
-          </div>
-        </div>
-
-        {/* Right Laptop (Receiver - Peer B) */}
-        <div className="relative z-10 flex flex-col items-center transform transition-transform group-hover:translate-x-1 duration-300">
-          {/* Laptop Screen */}
-          <div className="w-24 h-16 bg-[#1B1D22] border border-white/20 rounded-t-lg p-1.5 shadow-2xl relative flex flex-col justify-between">
-            {/* Screen Content */}
-            <div className="flex items-center justify-between border-b border-white/10 pb-1">
-              <span className="text-[7px] font-mono text-blue-400 font-semibold">PEER B</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
-            </div>
-            <div className="space-y-1">
-              <div className="w-5/6 h-1 bg-white/20 rounded-full"></div>
-              <div className="w-full h-1 bg-emerald-400 rounded-full"></div>
-            </div>
-            <div className="text-[7px] font-mono text-emerald-300 text-right font-bold">100% DONE</div>
-          </div>
-          {/* Laptop Base */}
-          <div className="w-30 h-2 bg-[#2D3139] rounded-b-md border-t border-white/10 shadow-md"></div>
-          <div className="w-8 h-1 bg-[#1E2024] rounded-b-sm"></div>
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[10px] font-mono text-cyan-300">
+            <Radio className="w-3 h-3 text-cyan-400 animate-pulse" />
+            <span>P2P Direct Mesh</span>
+          </span>
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono text-emerald-400">
+            <ShieldCheck className="w-3 h-3 text-emerald-400" />
+            <span>DTLS Encrypted</span>
+          </span>
         </div>
       </div>
 
-      {/* Zero Server Cost Pill Stamp */}
-      <div className="absolute bottom-3 bg-white/[0.06] border border-white/10 rounded-full px-3 py-1 text-[11px] font-mono text-emerald-300 flex items-center gap-1.5">
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-        <span>WebRTC Direct Channels • $0 Server Cost</span>
+      {/* Main SaaS Dashboard Split View */}
+      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-3.5 my-auto">
+        {/* Left Column: Peer Nodes & WebRTC Transport */}
+        <div className="sm:col-span-7 p-3 rounded-xl bg-neutral-900/80 border border-white/[0.06] space-y-2.5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className="w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400 font-bold text-[10px] font-mono">
+                <Wifi className="w-3.5 h-3.5" />
+              </div>
+              <div>
+                <span className="text-xs font-bold text-white block leading-none">
+                  DataChannel Stream
+                </span>
+                <span className="text-[10px] text-neutral-400 font-mono">
+                  RTCDataChannel • SCTP Transport
+                </span>
+              </div>
+            </div>
+            <span className="text-[10px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded">
+              ICE Host Pair
+            </span>
+          </div>
+
+          {/* Node Connection Flow */}
+          <div className="grid grid-cols-2 gap-2 pt-1 text-[11px] font-mono">
+            <div className="p-2 rounded-lg bg-black/40 border border-white/[0.04]">
+              <div className="text-[9px] uppercase tracking-wider text-neutral-400 mb-0.5">Origin Peer</div>
+              <div className="text-neutral-200 font-semibold truncate">Peer_Alpha (Initiator)</div>
+              <div className="text-[10px] text-emerald-400 mt-1">STUN: Direct Host</div>
+            </div>
+            <div className="p-2 rounded-lg bg-black/40 border border-white/[0.04]">
+              <div className="text-[9px] uppercase tracking-wider text-neutral-400 mb-0.5">Target Peer</div>
+              <div className="text-neutral-200 font-semibold truncate">Peer_Bravo (Consumer)</div>
+              <div className="text-[10px] text-cyan-400 mt-1">Buffer: 0 Dropped</div>
+            </div>
+          </div>
+
+          {/* Chunk Stream Throughput Bar */}
+          <div className="pt-1 border-t border-white/[0.04]">
+            <div className="flex items-center justify-between text-[10px] font-mono text-neutral-400 mb-1">
+              <span>Streaming: 2.4 GB Dataset</span>
+              <span className="text-cyan-400 font-bold">142.8 MB/s Throughput</span>
+            </div>
+            <div className="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden">
+              <div className="w-full h-full bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 rounded-full animate-pulse" />
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Cost & Network Efficiency Telemetry */}
+        <div className="sm:col-span-5 p-3 rounded-xl bg-neutral-900/80 border border-white/[0.06] flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">
+                Cloud Egress Cost
+              </span>
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            </div>
+
+            <div className="flex items-baseline gap-1.5 my-1">
+              <span className="text-3xl font-black text-emerald-400 font-mono tracking-tight">
+                $0.00
+              </span>
+              <span className="text-xs font-mono text-neutral-400">/ TB</span>
+              <span className="text-[10px] font-mono text-emerald-400 ml-auto font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                100% P2P
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-1.5 pt-2 border-t border-white/[0.04] text-[10px] font-mono">
+            <div className="flex justify-between">
+              <span className="text-neutral-400">TURN Relay:</span>
+              <span className="text-emerald-400 font-bold">Bypassed (0 Bytes)</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-neutral-400">Integrity:</span>
+              <span className="text-neutral-200">SHA-256 Verified</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-neutral-400">RTT Latency:</span>
+              <span className="text-cyan-400 font-bold">12ms Direct</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Live Status Feed */}
+      <div className="relative z-10 flex items-center justify-between pt-2.5 mt-2 border-t border-white/[0.06] text-[10px] font-mono text-neutral-400">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          <span>Zero central storage buffers • Direct browser-to-browser stream</span>
+        </span>
+        <span className="text-neutral-300 hidden sm:inline">Socket.IO Signaling</span>
       </div>
     </div>
   );

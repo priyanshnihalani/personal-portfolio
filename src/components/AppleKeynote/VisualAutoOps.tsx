@@ -1,54 +1,129 @@
 import React from 'react';
+import { Building2, Activity, ShieldCheck, Zap, Layers, CheckCircle2 } from 'lucide-react';
 
 export const VisualAutoOps: React.FC = () => {
   return (
-    <div className="relative w-full h-64 sm:h-72 flex items-center justify-center select-none overflow-hidden rounded-2xl bg-gradient-to-b from-[#1E1A24]/80 via-[#18161D]/50 to-transparent">
-      {/* Ambient background purple/blue glow */}
-      <div className="absolute w-48 h-48 rounded-full bg-purple-500/15 blur-3xl animate-glow-pulse pointer-events-none"></div>
+    <div className="relative w-full min-h-[280px] p-4 sm:p-5 flex flex-col justify-between select-none overflow-hidden rounded-2xl bg-[#110F15] border border-white/[0.08] shadow-2xl text-left">
+      {/* Ambient background soft glow */}
+      <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-amber-600/10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-purple-600/10 blur-3xl pointer-events-none" />
 
-      {/* Main Container: Smart Gate & Automated Document Pipeline */}
-      <div className="relative flex flex-col items-center justify-center">
-        {/* Floating Interactive Hub */}
-        <div className="relative w-56 h-36 bg-[#16171D] border border-white/10 rounded-2xl p-4 shadow-2xl flex flex-col justify-between group-hover:scale-105 transition-transform duration-300">
-          {/* Top Bar */}
-          <div className="flex items-center justify-between border-b border-white/10 pb-2">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
-              <span className="text-[10px] font-mono font-bold text-white/90">16 PROPERTIES</span>
+      {/* Top Application Header Bar */}
+      <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] pb-3 mb-3">
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-neutral-600/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-neutral-600/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-neutral-600/80" />
+          </div>
+          <span className="text-xs font-mono text-neutral-400 ml-2 hidden sm:inline">
+            autoops.hotelcloud/fleet/telemetry
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-[10px] font-mono text-amber-300">
+            <Building2 className="w-3 h-3 text-amber-400" />
+            <span>16 Properties Live</span>
+          </span>
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono text-emerald-400">
+            <Activity className="w-3 h-3 text-emerald-400" />
+            <span>99.98% Uptime</span>
+          </span>
+        </div>
+      </div>
+
+      {/* Main SaaS Dashboard Split View */}
+      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-3.5 my-auto">
+        {/* Left Column: Fleet Real-Time Property Logs */}
+        <div className="sm:col-span-7 p-3 rounded-xl bg-neutral-900/80 border border-white/[0.06] space-y-2">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 font-bold text-[10px] font-mono">
+                <Layers className="w-3.5 h-3.5" />
+              </div>
+              <div>
+                <span className="text-xs font-bold text-white block leading-none">
+                  Fleet Attendant Telemetry
+                </span>
+                <span className="text-[10px] text-neutral-400 font-mono">
+                  Socket.IO Multi-Tenant Engine
+                </span>
+              </div>
             </div>
-            <span className="text-[9px] font-mono text-purple-400 bg-purple-500/20 px-2 py-0.5 rounded-full border border-purple-400/30">
-              PUPPETEER
+            <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+              Synced
             </span>
           </div>
 
-          {/* Metric Rows */}
-          <div className="space-y-2 py-1">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] text-white/60">Parking Telemetry</span>
-              <span className="text-[11px] font-mono font-bold text-emerald-400">70% Less Labor</span>
+          {/* Real-time property events */}
+          <div className="space-y-1.5 pt-1 text-[11px] font-mono">
+            <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04]">
+              <span className="text-neutral-200">Prop #01 (Grand Palace)</span>
+              <span className="text-emerald-400 font-medium">412 Check-ins • Fast-Pass ✓</span>
             </div>
-            <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
-              <div className="w-[70%] h-full bg-gradient-to-r from-blue-500 to-emerald-400 rounded-full"></div>
+            <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04]">
+              <span className="text-neutral-200">Prop #04 (Hyatt Regency)</span>
+              <span className="text-emerald-400 font-medium">328 Check-ins • QR Settled ✓</span>
             </div>
-
-            <div className="flex items-center justify-between pt-1">
-              <span className="text-[11px] text-white/60">SaaS License Cut</span>
-              <span className="text-[11px] font-mono font-bold text-amber-300">$7/user/mo Saved</span>
+            <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04]">
+              <span className="text-neutral-200">Prop #12 (Radisson Blu)</span>
+              <span className="text-amber-300 font-medium">294 Check-ins • Cashless ✓</span>
             </div>
           </div>
 
-          {/* Bottom live indicator */}
-          <div className="flex items-center justify-between text-[8px] font-mono text-white/40 pt-1 border-t border-white/5">
-            <span>SOCKET.IO REALTIME</span>
-            <span className="text-emerald-400">99.98% UPTIME</span>
+          {/* Automation Bot status */}
+          <div className="pt-1 border-t border-white/[0.04] flex items-center justify-between text-[10px] font-mono">
+            <span className="text-neutral-400">Headless Automation:</span>
+            <span className="text-amber-400 font-bold">Cut $7/user/mo 3rd-Party SaaS</span>
           </div>
         </div>
 
-        {/* Pill Tag */}
-        <div className="mt-3 bg-white/[0.06] border border-white/10 rounded-full px-3 py-1 text-[11px] font-mono text-purple-300 flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
-          <span>16-Hotel Automated Logistics & Verification</span>
+        {/* Right Column: Manpower & Efficiency Metrics */}
+        <div className="sm:col-span-5 p-3 rounded-xl bg-neutral-900/80 border border-white/[0.06] flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">
+                Manpower Reduction
+              </span>
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            </div>
+
+            <div className="flex items-baseline gap-1.5 my-1">
+              <span className="text-3xl font-black text-amber-400 font-mono tracking-tight">
+                -70%
+              </span>
+              <span className="text-xs font-mono text-neutral-400">Labor</span>
+              <span className="text-[10px] font-mono text-emerald-400 ml-auto font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                Optimized
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-1.5 pt-2 border-t border-white/[0.04] text-[10px] font-mono">
+            <div className="flex justify-between">
+              <span className="text-neutral-400">Cash Leakage:</span>
+              <span className="text-emerald-400 font-bold">0% (100% Digital)</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-neutral-400">Active Gateways:</span>
+              <span className="text-neutral-200">16 / 16 Online</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-neutral-400">Audit Latency:</span>
+              <span className="text-amber-400 font-bold">&lt; 100ms Push</span>
+            </div>
+          </div>
         </div>
+      </div>
+
+      {/* Bottom Live Status Feed */}
+      <div className="relative z-10 flex items-center justify-between pt-2.5 mt-2 border-t border-white/[0.06] text-[10px] font-mono text-neutral-400">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          <span>Real-time multi-tenant attendant logs • Unattended automated checkout</span>
+        </span>
+        <span className="text-neutral-300 hidden sm:inline">Socket.IO Core</span>
       </div>
     </div>
   );

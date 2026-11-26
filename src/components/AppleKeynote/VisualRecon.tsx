@@ -1,75 +1,132 @@
 import React from 'react';
+import { Database, ShieldCheck, CheckCircle2, Zap, ArrowRight } from 'lucide-react';
 
 export const VisualRecon: React.FC = () => {
   return (
-    <div className="relative w-full h-64 sm:h-72 flex items-center justify-center select-none overflow-hidden rounded-2xl bg-gradient-to-b from-[#201A18]/80 via-[#1A1615]/50 to-transparent">
-      {/* Ambient background warm orange/amber glow */}
-      <div className="absolute w-48 h-48 rounded-full bg-amber-500/15 blur-3xl animate-glow-pulse pointer-events-none"></div>
+    <div className="relative w-full min-h-[280px] p-4 sm:p-5 flex flex-col justify-between select-none overflow-hidden rounded-2xl bg-[#0F1412] border border-white/[0.08] shadow-2xl text-left">
+      {/* Ambient background soft glow */}
+      <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-emerald-600/10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-teal-600/10 blur-3xl pointer-events-none" />
 
-      {/* Main Tachometer / Speed Dial Widget */}
-      <div className="relative flex flex-col items-center justify-center">
-        {/* Outer Circular Ring Dial */}
-        <div className="relative w-44 h-44 rounded-full border-4 border-white/[0.08] bg-[#141416] p-3 shadow-2xl flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-          {/* Dial Arc SVG */}
-          <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-            {/* Background Track */}
-            <circle
-              cx="50"
-              cy="50"
-              r="40"
-              fill="none"
-              stroke="rgba(255,255,255,0.06)"
-              strokeWidth="7"
-              strokeDasharray="251.2"
-              strokeDashoffset="62.8"
-            />
-            {/* Red slow zone (3-4 months) */}
-            <circle
-              cx="50"
-              cy="50"
-              r="40"
-              fill="none"
-              stroke="#EF4444"
-              strokeWidth="7"
-              strokeDasharray="251.2"
-              strokeDashoffset="220"
-              strokeLinecap="round"
-            />
-            {/* Green Turbo Zone (99% Time reduction) */}
-            <circle
-              cx="50"
-              cy="50"
-              r="40"
-              fill="none"
-              stroke="#10B981"
-              strokeWidth="7"
-              strokeDasharray="251.2"
-              strokeDashoffset="80"
-              strokeLinecap="round"
-              className="drop-shadow-[0_0_8px_rgba(16,185,129,0.6)]"
-            />
-          </svg>
+      {/* Top Application Header Bar */}
+      <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] pb-3 mb-3">
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-neutral-600/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-neutral-600/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-neutral-600/80" />
+          </div>
+          <span className="text-xs font-mono text-neutral-400 ml-2 hidden sm:inline">
+            recon.techrover/engine/audit
+          </span>
+        </div>
 
-          {/* Dial Center Info */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-2">
-            <span className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider">
-              SPEEDUP
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono text-emerald-400">
+            <ShieldCheck className="w-3 h-3 text-emerald-400" />
+            <span>100% Ledger Match</span>
+          </span>
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-[10px] font-mono text-teal-300">
+            <Zap className="w-3 h-3 text-teal-400" />
+            <span>Batch: 24 Mins</span>
+          </span>
+        </div>
+      </div>
+
+      {/* Main SaaS Dashboard Split View */}
+      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-3.5 my-auto">
+        {/* Left Column: Dual-Ledger Ingestion & Validation */}
+        <div className="sm:col-span-7 p-3 rounded-xl bg-neutral-900/80 border border-white/[0.06] space-y-2">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-bold text-[10px] font-mono">
+                <Database className="w-3.5 h-3.5" />
+              </div>
+              <div>
+                <span className="text-xs font-bold text-white block leading-none">
+                  Dual-Ledger Audit
+                </span>
+                <span className="text-[10px] text-neutral-400 font-mono">
+                  PostgreSQL Core vs Clearinghouse
+                </span>
+              </div>
+            </div>
+            <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+              0 Discrepancy
             </span>
-            <span className="text-3xl font-extrabold text-white font-mono tracking-tight my-0.5">
-              99%
-            </span>
-            <span className="text-[10px] text-white/50 font-medium">
-              Time Reduction
-            </span>
+          </div>
+
+          {/* Ledger Comparison Grid */}
+          <div className="space-y-1.5 pt-1 text-[11px] font-mono">
+            <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04]">
+              <span className="text-neutral-400">Internal Core Ledger:</span>
+              <span className="text-emerald-400 font-semibold">10,000 Tx • $4,289,140 ✓</span>
+            </div>
+            <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04]">
+              <span className="text-neutral-400">Clearinghouse ISO 8583:</span>
+              <span className="text-emerald-400 font-semibold">10,000 Tx • $4,289,140 ✓</span>
+            </div>
+          </div>
+
+          {/* Speedup Benchmark Bar */}
+          <div className="pt-1 border-t border-white/[0.04]">
+            <div className="flex items-center justify-between text-[10px] font-mono text-neutral-400 mb-1">
+              <span className="line-through text-red-400/80">3–4 Months (Excel)</span>
+              <span className="text-emerald-400 font-bold inline-flex items-center gap-1">
+                <ArrowRight className="w-3 h-3" /> &lt; 24 Mins Automated
+              </span>
+            </div>
+            <div className="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden">
+              <div className="w-full h-full bg-gradient-to-r from-teal-500 via-emerald-400 to-green-300 rounded-full animate-pulse" />
+            </div>
           </div>
         </div>
 
-        {/* Speed Comparison Tag Below */}
-        <div className="mt-3 flex items-center gap-2 bg-white/[0.06] border border-white/10 rounded-full px-3 py-1 text-[11px] font-mono">
-          <span className="text-red-400 line-through">3–4 Months</span>
-          <span className="text-white/40">➔</span>
-          <span className="text-emerald-400 font-bold">20–30 Mins</span>
+        {/* Right Column: Speedup & Integrity Telemetry */}
+        <div className="sm:col-span-5 p-3 rounded-xl bg-neutral-900/80 border border-white/[0.06] flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">
+                Audit Acceleration
+              </span>
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            </div>
+
+            <div className="flex items-baseline gap-1.5 my-1">
+              <span className="text-3xl font-black text-emerald-400 font-mono tracking-tight">
+                -99%
+              </span>
+              <span className="text-xs font-mono text-neutral-400">Time</span>
+              <span className="text-[10px] font-mono text-emerald-400 ml-auto font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                Verified
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-1.5 pt-2 border-t border-white/[0.04] text-[10px] font-mono">
+            <div className="flex justify-between">
+              <span className="text-neutral-400">Match Accuracy:</span>
+              <span className="text-emerald-400 font-bold">100.0% Exact</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-neutral-400">Cache Layer:</span>
+              <span className="text-neutral-200">Redis In-Memory</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-neutral-400">Throughput:</span>
+              <span className="text-teal-400 font-bold">10k Tx / sec</span>
+            </div>
+          </div>
         </div>
+      </div>
+
+      {/* Bottom Live Status Feed */}
+      <div className="relative z-10 flex items-center justify-between pt-2.5 mt-2 border-t border-white/[0.06] text-[10px] font-mono text-neutral-400">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          <span>Automated financial verification engine • Executive system of record</span>
+        </span>
+        <span className="text-neutral-300 hidden sm:inline">PostgreSQL Core</span>
       </div>
     </div>
   );
