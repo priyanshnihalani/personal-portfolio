@@ -81,27 +81,6 @@ export const Footer: React.FC<FooterProps> = ({ resumeData, onOpenResumeModal })
                 </button>
               </div>
 
-              {/* Phone */}
-              <div className="flex items-center justify-between p-2.5 bg-white dark:bg-[#303134] rounded-lg border border-gray-200 dark:border-gray-700 text-xs">
-                <div className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-[#34A853] flex-shrink-0" />
-                  <span className="font-mono">{resumeData.contact.phone}</span>
-                </div>
-                <button
-                  onClick={() => copyToClipboard(resumeData.contact.phone, 'phone')}
-                  className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded text-gray-500"
-                  title="Copy phone"
-                >
-                  {copiedType === 'phone' ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
-                </button>
-              </div>
-
-              {/* Location */}
-              <div className="flex items-center gap-2 p-2.5 bg-white dark:bg-[#303134] rounded-lg border border-gray-200 dark:border-gray-700 text-xs text-gray-600 dark:text-gray-300">
-                <MapPin className="w-4 h-4 text-[#FBBC05] flex-shrink-0" />
-                <span>{resumeData.contact.location}</span>
-              </div>
-
               {/* Social Buttons */}
               <div className="flex gap-2 pt-2">
                 <a

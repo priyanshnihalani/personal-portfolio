@@ -99,10 +99,9 @@ export const HeroDeckSection: React.FC<HeroDeckSectionProps> = () => {
   return (
     <div
       id="section-hero"
-      style={{ top: '30px' }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="sticky z-0 w-full rounded-[28px] sm:rounded-[32px] bg-[#0A0A0E] border border-white/[0.08] shadow-[0_-25px_50px_rgba(0,0,0,0.85)] p-6 sm:p-10 mb-24 transition-transform duration-300 min-h-[85vh] flex flex-col justify-center items-center overflow-hidden relative"
+      className="w-full max-w-5xl rounded-[28px] sm:rounded-[32px] bg-[#0A0A0E] border border-white/[0.08] shadow-[0_20px_60px_rgba(0,0,0,0.85)] p-6 sm:p-10 h-[calc(100vh-130px)] max-h-[720px] min-h-[460px] flex flex-col justify-center items-center overflow-hidden relative transition-all duration-300"
     >
       {/* ============================================================ */}
       {/* PURE WHITE TORCH LIGHT / MONOCHROME SPOTLIGHT ILLUMINATION   */}

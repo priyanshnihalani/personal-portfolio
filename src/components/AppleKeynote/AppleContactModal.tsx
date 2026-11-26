@@ -72,37 +72,6 @@ export const AppleContactModal: React.FC<AppleContactModalProps> = ({ isOpen, on
             </button>
           </div>
 
-          {/* Phone */}
-          <div className="flex items-center justify-between p-3.5 bg-[#1C1C20] border border-white/[0.06] rounded-2xl">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400">
-                <Phone className="w-4 h-4" />
-              </div>
-              <div>
-                <span className="text-[10px] text-[#86868B] uppercase font-mono block">Phone</span>
-                <span className="text-xs sm:text-sm font-bold text-white">{RESUME_DATA.contact.phone}</span>
-              </div>
-            </div>
-            <button
-              onClick={() => handleCopy(RESUME_DATA.contact.phone, 'phone')}
-              className="p-2 hover:bg-white/[0.08] rounded-xl text-white/60 hover:text-white transition-colors"
-              title="Copy Phone"
-            >
-              {copiedType === 'phone' ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-            </button>
-          </div>
-
-          {/* Location */}
-          <div className="flex items-center gap-3 p-3.5 bg-[#1C1C20] border border-white/[0.06] rounded-2xl text-xs sm:text-sm">
-            <div className="p-2 rounded-xl bg-amber-500/10 text-amber-400">
-              <MapPin className="w-4 h-4" />
-            </div>
-            <div>
-              <span className="text-[10px] text-[#86868B] uppercase font-mono block">Location</span>
-              <span className="font-semibold text-white">{RESUME_DATA.contact.location}</span>
-            </div>
-          </div>
-
           {/* Social Profiles */}
           <div className="grid grid-cols-2 gap-3 pt-2">
             <a

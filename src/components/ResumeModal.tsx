@@ -27,7 +27,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
     const md = `
 # ${resumeData.name}
 **${resumeData.role}**
-Email: ${resumeData.contact.email} | Phone: ${resumeData.contact.phone} | Location: ${resumeData.contact.location}
+Email: ${resumeData.contact.email}
 LinkedIn: ${resumeData.contact.linkedin} | GitHub: ${resumeData.contact.github}
 
 ## Summary
@@ -129,14 +129,6 @@ Tech Stack: ${p.techStack.join(', ')}`
             <div className="flex flex-wrap items-center gap-4 text-xs text-gray-600 dark:text-gray-400 mt-3 font-mono">
               <span className="flex items-center gap-1">
                 <Mail className="w-3.5 h-3.5 text-red-500" /> {resumeData.contact.email}
-              </span>
-              <span>•</span>
-              <span className="flex items-center gap-1">
-                <Phone className="w-3.5 h-3.5 text-green-500" /> {resumeData.contact.phone}
-              </span>
-              <span>•</span>
-              <span className="flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-yellow-500" /> {resumeData.contact.location}
               </span>
             </div>
           </div>

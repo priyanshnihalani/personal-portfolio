@@ -2,15 +2,15 @@ import { ResumeData } from '../types/portfolio';
 
 export const RESUME_DATA: ResumeData = {
   name: "Priyansh Nihalani",
-  role: "Full-Stack Software Engineer",
+  role: "Applied AI - Backend Developer",
   contact: {
     email: "priyansh.nihalani@gmail.com",
-    phone: "+91 7041958565",
-    location: "Bantva, Gujarat, India",
+    phone: "",
+    location: "",
     linkedin: "https://www.linkedin.com/in/priyanshnihalani",
     github: "https://github.com/priyanshnihalani"
   },
-  summary: "Full-stack Software Engineer with 1+ year of experience delivering production-grade systems that automate high-volume operations. Experienced in building real-time architectures (Socket.IO, Redis, WebRTC), GenAI-enhanced apps (Groq API, AWS CI/CD), and high-scale operational platforms with 99%+ time savings.",
+  summary: "Applied AI and Backend Developer with 1+ year of experience delivering production-grade systems that automate high-volume operations. Experienced in building real-time architectures (Socket.IO, Redis, WebRTC), GenAI-enhanced apps (Groq API, AWS CI/CD), and high-scale operational platforms with 99%+ time savings.",
   education: {
     degree: "Bachelor of Computer Applications (BCA)",
     institution: "Noble University",

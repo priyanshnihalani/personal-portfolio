@@ -1,4 +1,5 @@
 import React from 'react';
+import { Package } from 'lucide-react';
 
 export const VisualSanchaya: React.FC = () => {
   return (
@@ -52,8 +53,8 @@ export const VisualSanchaya: React.FC = () => {
           </svg>
 
           {/* Flying Data Packet / File Capsule */}
-          <div className="absolute top-1/2 -translate-y-1/2 bg-[#0D1F18] border border-emerald-400/60 rounded-full px-2 py-0.5 shadow-lg shadow-emerald-500/30 flex items-center gap-1 animate-pulse">
-            <span className="text-[9px]">📦</span>
+          <div className="absolute top-1/2 -translate-y-1/2 bg-[#0D1F18] border border-emerald-400/60 rounded-full px-2 py-0.5 shadow-lg shadow-emerald-500/30 flex items-center gap-1.5 animate-pulse">
+            <Package className="w-2.5 h-2.5 text-emerald-300" />
             <span className="text-[8px] font-mono font-bold text-emerald-300">P2P DATA</span>
           </div>
         </div>

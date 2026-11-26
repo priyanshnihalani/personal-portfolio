@@ -6,15 +6,14 @@ export const Card1Work: React.FC = () => {
   return (
     <div
       id="section-work"
-      style={{ top: '70px' }}
-      className="sticky z-10 w-full rounded-[28px] sm:rounded-[32px] bg-[#111115] border border-white/[0.08] shadow-[0_-25px_50px_rgba(0,0,0,0.85)] p-6 sm:p-10 mb-24 transition-transform duration-300 min-h-[82vh] flex flex-col justify-between"
+      className="w-full max-w-5xl rounded-[28px] sm:rounded-[32px] bg-[#111115] border border-white/[0.08] shadow-[0_20px_60px_rgba(0,0,0,0.85)] p-6 sm:p-8 lg:p-9 flex flex-col justify-between max-h-[calc(100vh-130px)] overflow-y-auto transition-all duration-300"
     >
       {/* Main Headline */}
-      <div className="space-y-3 mb-8 pt-2">
-        <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-white tracking-[-0.03em] leading-tight font-sans">
+      <div className="space-y-2 mb-6 pt-1">
+        <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-bold text-white tracking-[-0.03em] leading-tight font-sans">
           Systems Engineered from Ground Zero.
         </h2>
-        <p className="text-sm sm:text-base text-[#86868B] max-w-2xl leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#86868B] max-w-2xl leading-relaxed">
           High-throughput distributed architectures, zero-server peer-to-peer data pipes, and AI-accelerated engines that run in production.
         </p>
       </div>

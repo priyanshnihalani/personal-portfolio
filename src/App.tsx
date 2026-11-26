@@ -1,104 +1,67 @@
 import React, { useState, useEffect } from 'react';
-import { HeroDeckSection } from './components/WalletDeck/HeroDeckSection';
-import { Card1Work } from './components/WalletDeck/Card1Work';
-import { Card2About } from './components/WalletDeck/Card2About';
-import { Card3Experience } from './components/WalletDeck/Card3Experience';
-import { Card4ContactResume } from './components/WalletDeck/Card4ContactResume';
-import { DeckDock, DeckTab } from './components/WalletDeck/DeckDock';
+import { Navbar, StudioTab } from './components/MinimalistStudio/Navbar';
+import { ProjectsView } from './components/MinimalistStudio/ProjectsView';
+import { AboutView } from './components/MinimalistStudio/AboutView';
+import { WritingView } from './components/MinimalistStudio/WritingView';
+import { ContactModal } from './components/MinimalistStudio/ContactModal';
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<DeckTab>('home');
+  const [activeTab, setActiveTab] = useState<StudioTab>('projects');
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(false); // Starts in light mode matching the user's reference images!
+  const [contactOpen, setContactOpen] = useState<boolean>(false);
+  const [writingArticleIndex, setWritingArticleIndex] = useState<number>(0);
 
-  const handleSelectTab = (tab: DeckTab) => {
-    setActiveTab(tab);
-    if (tab === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (tab === 'work') {
-      const el = document.getElementById('section-work');
-      if (el) {
-        const top = el.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    } else if (tab === 'about') {
-      const el = document.getElementById('section-about');
-      if (el) {
-        const top = el.getBoundingClientRect().top + window.scrollY - 120;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    } else if (tab === 'experience') {
-      const el = document.getElementById('section-experience');
-      if (el) {
-        const top = el.getBoundingClientRect().top + window.scrollY - 160;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    } else if (tab === 'contact') {
-      const el = document.getElementById('section-contact');
-      if (el) {
-        const top = el.getBoundingClientRect().top + window.scrollY - 200;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    } else if (tab === 'resume') {
-      const el = document.getElementById('section-resume');
-      if (el) {
-        const top = el.getBoundingClientRect().top + window.scrollY - 200;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    }
-  };
-
-  const handleScrollToDeck = () => {
-    handleSelectTab('work');
-  };
-
-  // Scroll spy to update active pill highlight based on visible card
+  // Sync dark class on document.documentElement for Tailwind dark mode
   useEffect(() => {
-    const handleScroll = () => {
-      const cards: { id: string; tab: DeckTab }[] = [
-        { id: 'section-contact', tab: 'contact' },
-        { id: 'section-experience', tab: 'experience' },
-        { id: 'section-about', tab: 'about' },
-        { id: 'section-work', tab: 'work' },
-        { id: 'section-hero', tab: 'home' },
-      ];
+    const root = document.documentElement;
+    if (isDarkMode) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [isDarkMode]);
 
-      for (const card of cards) {
-        const el = document.getElementById(card.id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 250) {
-            setActiveTab(card.tab);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const handleOpenWriting = (chapterIndex = 0) => {
+    setWritingArticleIndex(chapterIndex);
+    setActiveTab('writing');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
-    <div className="w-full min-h-screen bg-[#000000] text-white selection:bg-white/20 selection:text-white relative">
-      {/* The 5-Card Stacking Deck (Including Hero Section as Card 0) */}
-      <main className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-48 pt-6">
-        {/* Card 0: Hero / Identity (sticky top: 30px | #0A0A0E) */}
-        <HeroDeckSection onScrollToDeck={handleScrollToDeck} />
+    <div className="min-h-screen w-full bg-[#FAFAFC] dark:bg-[#09090B] text-neutral-900 dark:text-white transition-colors duration-300 dot-grid font-sans relative flex flex-col selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-black">
+      
+      {/* Top Pill Navigation Header (With Light/Dark Toggle and Open to Work) */}
+      <Navbar
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        isDarkMode={isDarkMode}
+        onToggleTheme={() => setIsDarkMode((prev) => !prev)}
+        onOpenContact={() => setContactOpen(true)}
+      />
 
-        {/* Card 1: Featured Work (sticky top: 70px | #111115) */}
-        <Card1Work />
+      {/* Main Viewport Content Area */}
+      <main className="flex-1 w-full">
+        {activeTab === 'projects' && (
+          <ProjectsView
+            onOpenWriting={handleOpenWriting}
+            onOpenContact={() => setContactOpen(true)}
+          />
+        )}
 
-        {/* Card 2: About Me (sticky top: 110px | #14141A) */}
-        <Card2About />
+        {activeTab === 'about' && (
+          <AboutView onOpenContact={() => setContactOpen(true)} />
+        )}
 
-        {/* Card 3: Experience Ledger (sticky top: 150px | #181820) */}
-        <Card3Experience />
-
-        {/* Card 4: Get In Touch & Resume (sticky top: 190px | #1D1D26) */}
-        <Card4ContactResume />
+        {activeTab === 'writing' && (
+          <WritingView initialArticleIndex={writingArticleIndex} />
+        )}
       </main>
 
-      {/* Persistent Floating Bottom Dock */}
-      <DeckDock activeTab={activeTab} onSelectTab={handleSelectTab} />
+      {/* Contact & Executive Dossier Modal (Triggered by 'Open to Work') */}
+      <ContactModal
+        isOpen={contactOpen}
+        onClose={() => setContactOpen(false)}
+      />
     </div>
   );
 }
