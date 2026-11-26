@@ -56,13 +56,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
         <div className="mb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-3">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Available for Applied AI &amp; Backend Opportunities</span>
+            <span>Available for Full Stack Backend First AI Opportunities</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
             Let&apos;s build together.
           </h2>
           <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
-            Applied AI - Backend Developer
+            Full Stack Backend First AI Engineer
           </p>
         </div>
 

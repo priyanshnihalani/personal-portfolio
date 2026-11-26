@@ -21,7 +21,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenContact }) => {
         </div>
 
         <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[88px] font-bold text-neutral-900 dark:text-white tracking-tight leading-[1.02] mb-10 font-sans">
-          I&apos;m Priyansh, an applied AI &amp; backend developer.
+          I&apos;m Priyansh, a full stack backend first AI engineer.
         </h1>
 
         {/* Spacious 2-Column Editorial Grid on Wide Displays */}
@@ -33,7 +33,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenContact }) => {
             <div className="pt-4 flex flex-wrap gap-2 text-xs font-mono text-neutral-500 dark:text-neutral-400">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-200/60 dark:bg-neutral-900 border border-neutral-300/60 dark:border-white/[0.08]">
                 <Code2 className="w-3.5 h-3.5 text-neutral-600 dark:text-neutral-300" />
-                <span>Applied AI &amp; Distributed Backend</span>
+                <span>Full Stack Backend First AI Systems</span>
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-200/60 dark:bg-neutral-900 border border-neutral-300/60 dark:border-white/[0.08]">
                 <Languages className="w-3.5 h-3.5 text-neutral-600 dark:text-neutral-300" />
@@ -79,7 +79,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenContact }) => {
               <div className="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
                 <Code2 className="w-4 h-4" />
               </div>
-              <span className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white">Applied AI Core</span>
+              <span className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white">Full Stack AI Core</span>
             </div>
             <p className="text-[11px] text-neutral-500 dark:text-neutral-400 font-mono">
               Groq LPU • LLM Workflows • High-Throughput

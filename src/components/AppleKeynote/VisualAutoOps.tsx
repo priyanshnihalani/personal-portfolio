@@ -9,78 +9,78 @@ export const VisualAutoOps: React.FC = () => {
       <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-purple-600/10 blur-3xl pointer-events-none" />
 
       {/* Top Application Header Bar */}
-      <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] pb-3 mb-3">
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5">
+      <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] pb-3 mb-3 gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <span className="w-2.5 h-2.5 rounded-full bg-neutral-600/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-neutral-600/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-neutral-600/80" />
           </div>
-          <span className="text-xs font-mono text-neutral-400 ml-2 hidden sm:inline">
+          <span className="text-xs font-mono text-neutral-400 ml-2 truncate hidden sm:inline">
             autoops.hotelcloud/fleet/telemetry
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-[10px] font-mono text-amber-300">
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-[10px] font-mono text-amber-300 whitespace-nowrap">
             <Building2 className="w-3 h-3 text-amber-400" />
-            <span>16 Properties Live</span>
+            <span>16 Hotels</span>
           </span>
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono text-emerald-400">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono text-emerald-400 whitespace-nowrap">
             <Activity className="w-3 h-3 text-emerald-400" />
-            <span>99.98% Uptime</span>
+            <span>99.98% Up</span>
           </span>
         </div>
       </div>
 
       {/* Main SaaS Dashboard Split View */}
-      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-3.5 my-auto">
+      <div className="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-3.5 my-auto">
         {/* Left Column: Fleet Real-Time Property Logs */}
-        <div className="sm:col-span-7 p-3 rounded-xl bg-neutral-900/80 border border-white/[0.06] space-y-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 font-bold text-[10px] font-mono">
+        <div className="xl:col-span-7 p-3 rounded-xl bg-neutral-900/80 border border-white/[0.06] space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 font-bold text-[10px] font-mono shrink-0">
                 <Layers className="w-3.5 h-3.5" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-white block leading-none">
-                  Fleet Attendant Telemetry
+              <div className="min-w-0">
+                <span className="text-xs font-bold text-white block leading-none truncate">
+                  Fleet Attendant Logs
                 </span>
-                <span className="text-[10px] text-neutral-400 font-mono">
+                <span className="text-[10px] text-neutral-400 font-mono truncate block">
                   Socket.IO Multi-Tenant Engine
                 </span>
               </div>
             </div>
-            <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+            <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded shrink-0 whitespace-nowrap">
               Synced
             </span>
           </div>
 
           {/* Real-time property events */}
           <div className="space-y-1.5 pt-1 text-[11px] font-mono">
-            <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04]">
-              <span className="text-neutral-200">Prop #01 (Grand Palace)</span>
-              <span className="text-emerald-400 font-medium">412 Check-ins • Fast-Pass ✓</span>
+            <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04] gap-2">
+              <span className="text-neutral-200 truncate">Prop #01 (Grand)</span>
+              <span className="text-emerald-400 font-medium shrink-0 whitespace-nowrap">412 Check-ins • QR ✓</span>
             </div>
-            <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04]">
-              <span className="text-neutral-200">Prop #04 (Hyatt Regency)</span>
-              <span className="text-emerald-400 font-medium">328 Check-ins • QR Settled ✓</span>
+            <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04] gap-2">
+              <span className="text-neutral-200 truncate">Prop #04 (Hyatt)</span>
+              <span className="text-emerald-400 font-medium shrink-0 whitespace-nowrap">328 Check-ins • Fast-Pass ✓</span>
             </div>
-            <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04]">
-              <span className="text-neutral-200">Prop #12 (Radisson Blu)</span>
-              <span className="text-amber-300 font-medium">294 Check-ins • Cashless ✓</span>
+            <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04] gap-2">
+              <span className="text-neutral-200 truncate">Prop #12 (Radisson)</span>
+              <span className="text-amber-300 font-medium shrink-0 whitespace-nowrap">294 Check-ins • Cashless ✓</span>
             </div>
           </div>
 
           {/* Automation Bot status */}
-          <div className="pt-1 border-t border-white/[0.04] flex items-center justify-between text-[10px] font-mono">
-            <span className="text-neutral-400">Headless Automation:</span>
-            <span className="text-amber-400 font-bold">Cut $7/user/mo 3rd-Party SaaS</span>
+          <div className="pt-1 border-t border-white/[0.04] flex items-center justify-between text-[10px] font-mono gap-2">
+            <span className="text-neutral-400 truncate">Headless Automation:</span>
+            <span className="text-amber-400 font-bold shrink-0 whitespace-nowrap">Cut $7/user/mo SaaS</span>
           </div>
         </div>
 
         {/* Right Column: Manpower & Efficiency Metrics */}
-        <div className="sm:col-span-5 p-3 rounded-xl bg-neutral-900/80 border border-white/[0.06] flex flex-col justify-between">
+        <div className="xl:col-span-5 p-3 rounded-xl bg-neutral-900/80 border border-white/[0.06] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">

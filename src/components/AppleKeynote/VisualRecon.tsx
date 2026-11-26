@@ -9,62 +9,62 @@ export const VisualRecon: React.FC = () => {
       <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-teal-600/10 blur-3xl pointer-events-none" />
 
       {/* Top Application Header Bar */}
-      <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] pb-3 mb-3">
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5">
+      <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] pb-3 mb-3 gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <span className="w-2.5 h-2.5 rounded-full bg-neutral-600/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-neutral-600/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-neutral-600/80" />
           </div>
-          <span className="text-xs font-mono text-neutral-400 ml-2 hidden sm:inline">
+          <span className="text-xs font-mono text-neutral-400 ml-2 truncate hidden sm:inline">
             recon.techrover/engine/audit
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono text-emerald-400">
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono text-emerald-400 whitespace-nowrap">
             <ShieldCheck className="w-3 h-3 text-emerald-400" />
-            <span>100% Ledger Match</span>
+            <span>100% Match</span>
           </span>
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-[10px] font-mono text-teal-300">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-[10px] font-mono text-teal-300 whitespace-nowrap">
             <Zap className="w-3 h-3 text-teal-400" />
-            <span>Batch: 24 Mins</span>
+            <span>24 Mins</span>
           </span>
         </div>
       </div>
 
       {/* Main SaaS Dashboard Split View */}
-      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-3.5 my-auto">
+      <div className="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-3.5 my-auto">
         {/* Left Column: Dual-Ledger Ingestion & Validation */}
-        <div className="sm:col-span-7 p-3 rounded-xl bg-neutral-900/80 border border-white/[0.06] space-y-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-bold text-[10px] font-mono">
+        <div className="xl:col-span-7 p-3 rounded-xl bg-neutral-900/80 border border-white/[0.06] space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-bold text-[10px] font-mono shrink-0">
                 <Database className="w-3.5 h-3.5" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-white block leading-none">
+              <div className="min-w-0">
+                <span className="text-xs font-bold text-white block leading-none truncate">
                   Dual-Ledger Audit
                 </span>
-                <span className="text-[10px] text-neutral-400 font-mono">
+                <span className="text-[10px] text-neutral-400 font-mono truncate block">
                   PostgreSQL Core vs Clearinghouse
                 </span>
               </div>
             </div>
-            <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+            <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded shrink-0 whitespace-nowrap">
               0 Discrepancy
             </span>
           </div>
 
           {/* Ledger Comparison Grid */}
           <div className="space-y-1.5 pt-1 text-[11px] font-mono">
-            <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04]">
-              <span className="text-neutral-400">Internal Core Ledger:</span>
-              <span className="text-emerald-400 font-semibold">10,000 Tx • $4,289,140 ✓</span>
+            <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04] gap-2">
+              <span className="text-neutral-400 truncate">Internal DB Ledger:</span>
+              <span className="text-emerald-400 font-semibold shrink-0 whitespace-nowrap">10k Tx • $4.2M ✓</span>
             </div>
-            <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04]">
-              <span className="text-neutral-400">Clearinghouse ISO 8583:</span>
-              <span className="text-emerald-400 font-semibold">10,000 Tx • $4,289,140 ✓</span>
+            <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04] gap-2">
+              <span className="text-neutral-400 truncate">Clearinghouse ISO:</span>
+              <span className="text-emerald-400 font-semibold shrink-0 whitespace-nowrap">10k Tx • $4.2M ✓</span>
             </div>
           </div>
 
@@ -73,7 +73,7 @@ export const VisualRecon: React.FC = () => {
             <div className="flex items-center justify-between text-[10px] font-mono text-neutral-400 mb-1">
               <span className="line-through text-red-400/80">3–4 Months (Excel)</span>
               <span className="text-emerald-400 font-bold inline-flex items-center gap-1">
-                <ArrowRight className="w-3 h-3" /> &lt; 24 Mins Automated
+                <ArrowRight className="w-3 h-3" /> &lt; 24 Mins Auto
               </span>
             </div>
             <div className="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden">
@@ -83,7 +83,7 @@ export const VisualRecon: React.FC = () => {
         </div>
 
         {/* Right Column: Speedup & Integrity Telemetry */}
-        <div className="sm:col-span-5 p-3 rounded-xl bg-neutral-900/80 border border-white/[0.06] flex flex-col justify-between">
+        <div className="xl:col-span-5 p-3 rounded-xl bg-neutral-900/80 border border-white/[0.06] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">

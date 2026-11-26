@@ -22,8 +22,8 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
       {/* 1. GIANT HEADLINE (Matching Image 2)                         */}
       {/* ============================================================ */}
       <section id="hero" className="mb-16 border-b border-neutral-200 dark:border-white/[0.08] pb-12 scroll-mt-28">
-        <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[68px] 2xl:text-[84px] font-black uppercase tracking-tight text-neutral-900 dark:text-white leading-[1.02] whitespace-normal sm:whitespace-nowrap">
-          APPLIED AI - BACKEND DEVELOPER
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] xl:text-[66px] 2xl:text-[78px] font-black uppercase tracking-tight text-neutral-900 dark:text-white leading-[1.02] select-none text-left w-full break-words transition-all duration-300">
+          FULL STACK BACKEND FIRST AI ENGINEER
         </h1>
 
         <div className="flex flex-wrap items-center justify-between gap-4 mt-5 text-xs font-mono text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
@@ -35,15 +35,15 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mt-8 pt-8 border-t border-neutral-200/70 dark:border-white/[0.06]">
           <div className="lg:col-span-8">
             <p className="text-lg sm:text-xl lg:text-2xl text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
-              Priyansh Nihalani is an <strong className="text-neutral-950 dark:text-white font-semibold">applied AI engineer</strong> and{' '}
-              <strong className="text-neutral-950 dark:text-white font-semibold">backend developer</strong> with a soft spot for eliminating manual operations, and a growing obsession with building <strong className="text-neutral-950 dark:text-white font-semibold">high-throughput real-time systems in code</strong>.
+              Priyansh Nihalani is a <strong className="text-neutral-950 dark:text-white font-semibold">full stack backend first AI engineer</strong> and{' '}
+              <strong className="text-neutral-950 dark:text-white font-semibold">systems architect</strong> with a soft spot for eliminating manual operations, and a growing obsession with building <strong className="text-neutral-950 dark:text-white font-semibold">high-throughput real-time systems in code</strong>.
             </p>
           </div>
 
           <div className="lg:col-span-4 space-y-2.5 text-xs sm:text-sm font-mono border-t lg:border-t-0 lg:border-l border-neutral-200 dark:border-white/[0.08] lg:pl-8 pt-4 lg:pt-0 text-neutral-500 dark:text-neutral-400">
             <div className="flex justify-between py-1.5 border-b border-neutral-200/60 dark:border-white/[0.04]">
               <span>Focus</span>
-              <span className="text-neutral-800 dark:text-neutral-200 font-medium">Applied AI & Backend</span>
+              <span className="text-neutral-800 dark:text-neutral-200 font-medium">Backend &amp; AI Systems</span>
             </div>
             <div className="flex justify-between py-1.5 border-b border-neutral-200/60 dark:border-white/[0.04]">
               <span>Experience</span>
@@ -73,7 +73,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
           <span>4 PRODUCTION SYSTEMS</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 items-stretch">
           
           {/* Card 1: Reconciliation Management Platform */}
           <div
@@ -81,31 +81,33 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
               sound.playPop(520, 0.04);
               onOpenWriting(0);
             }}
-            className="group rounded-3xl bg-neutral-100 dark:bg-neutral-900/90 border border-neutral-200 dark:border-white/[0.08] p-5 sm:p-6 hover:shadow-xl hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-300 cursor-pointer"
+            className="group rounded-3xl bg-neutral-100 dark:bg-neutral-900/90 border border-neutral-200 dark:border-white/[0.08] p-5 sm:p-6 hover:shadow-xl hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-300 cursor-pointer flex flex-col justify-between h-full"
           >
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h3 className="text-lg font-bold text-neutral-900 dark:text-white tracking-tight group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                  Reconciliation Platform
-                </h3>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                  Techrover Solutions • Financial Core
-                </p>
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h3 className="text-lg font-bold text-neutral-900 dark:text-white tracking-tight group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                    Reconciliation Platform
+                  </h3>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    Techrover Solutions • Financial Core
+                  </p>
+                </div>
+                <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 shrink-0">
+                  -99% Time
+                </span>
               </div>
-              <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
-                -99% Time
-              </span>
+
+              <div className="rounded-2xl overflow-hidden mb-4 border border-neutral-200 dark:border-white/[0.06] bg-neutral-200/50 dark:bg-black/50">
+                <VisualRecon />
+              </div>
+
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
+                Automated high-scale financial verification platform that slashed a 3–4 month manual Excel audit process to under 30 minutes (team&apos;s system of record).
+              </p>
             </div>
 
-            <div className="rounded-2xl overflow-hidden mb-4 border border-neutral-200 dark:border-white/[0.06] bg-neutral-200/50 dark:bg-black/50">
-              <VisualRecon />
-            </div>
-
-            <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Automated high-scale financial verification platform that slashed a 3–4 month manual Excel audit process to under 30 minutes (team&apos;s system of record).
-            </p>
-
-            <div className="flex items-center justify-between pt-4 mt-4 border-t border-neutral-200 dark:border-white/[0.06] text-xs font-mono text-neutral-500 dark:text-neutral-400">
+            <div className="flex items-center justify-between pt-4 mt-auto border-t border-neutral-200 dark:border-white/[0.06] text-xs font-mono text-neutral-500 dark:text-neutral-400">
               <span>PostgreSQL • Redis • React</span>
               <span className="inline-flex items-center gap-1 text-neutral-800 dark:text-white group-hover:translate-x-0.5 transition-transform">
                 Read Teardown <ArrowUpRight className="w-3.5 h-3.5" />
@@ -119,31 +121,33 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
               sound.playPop(540, 0.04);
               onOpenWriting(2);
             }}
-            className="group rounded-3xl bg-neutral-100 dark:bg-neutral-900/90 border border-neutral-200 dark:border-white/[0.08] p-5 sm:p-6 hover:shadow-xl hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-300 cursor-pointer"
+            className="group rounded-3xl bg-neutral-100 dark:bg-neutral-900/90 border border-neutral-200 dark:border-white/[0.08] p-5 sm:p-6 hover:shadow-xl hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-300 cursor-pointer flex flex-col justify-between h-full"
           >
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h3 className="text-lg font-bold text-neutral-900 dark:text-white tracking-tight group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-                  Profiliio
-                </h3>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                  Production App • GenAI Pipelines
-                </p>
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h3 className="text-lg font-bold text-neutral-900 dark:text-white tracking-tight group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                    Profiliio
+                  </h3>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    Production App • GenAI Pipelines
+                  </p>
+                </div>
+                <span className="text-xs font-mono font-bold text-purple-600 dark:text-purple-400 px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 shrink-0">
+                  98% ATS
+                </span>
               </div>
-              <span className="text-xs font-mono font-bold text-purple-600 dark:text-purple-400 px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/20">
-                98% ATS
-              </span>
+
+              <div className="rounded-2xl overflow-hidden mb-4 border border-neutral-200 dark:border-white/[0.06] bg-neutral-200/50 dark:bg-black/50">
+                <VisualProfiliio />
+              </div>
+
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
+                AI-powered resume optimization engine with sub-second Groq LPU inference, structured schema parsing, and automatic template-switching.
+              </p>
             </div>
 
-            <div className="rounded-2xl overflow-hidden mb-4 border border-neutral-200 dark:border-white/[0.06] bg-neutral-200/50 dark:bg-black/50">
-              <VisualProfiliio />
-            </div>
-
-            <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              AI-powered resume optimization engine with sub-second Groq LPU inference, structured schema parsing, and automatic template-switching.
-            </p>
-
-            <div className="flex items-center justify-between pt-4 mt-4 border-t border-neutral-200 dark:border-white/[0.06] text-xs font-mono text-neutral-500 dark:text-neutral-400">
+            <div className="flex items-center justify-between pt-4 mt-auto border-t border-neutral-200 dark:border-white/[0.06] text-xs font-mono text-neutral-500 dark:text-neutral-400">
               <span>Groq API • React • AWS CI/CD</span>
               <span className="inline-flex items-center gap-1 text-neutral-800 dark:text-white group-hover:translate-x-0.5 transition-transform">
                 Read Teardown <ArrowUpRight className="w-3.5 h-3.5" />
@@ -157,31 +161,33 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
               sound.playPop(560, 0.04);
               onOpenWriting(1);
             }}
-            className="group rounded-3xl bg-neutral-100 dark:bg-neutral-900/90 border border-neutral-200 dark:border-white/[0.08] p-5 sm:p-6 hover:shadow-xl hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-300 cursor-pointer"
+            className="group rounded-3xl bg-neutral-100 dark:bg-neutral-900/90 border border-neutral-200 dark:border-white/[0.08] p-5 sm:p-6 hover:shadow-xl hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-300 cursor-pointer flex flex-col justify-between h-full"
           >
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h3 className="text-lg font-bold text-neutral-900 dark:text-white tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  Sanchaya
-                </h3>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                  Distributed Systems • P2P Pipe
-                </p>
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h3 className="text-lg font-bold text-neutral-900 dark:text-white tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    Sanchaya
+                  </h3>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    Distributed Systems • P2P Pipe
+                  </p>
+                </div>
+                <span className="text-xs font-mono font-bold text-blue-600 dark:text-blue-400 px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 shrink-0">
+                  $0 Bandwidth
+                </span>
               </div>
-              <span className="text-xs font-mono font-bold text-blue-600 dark:text-blue-400 px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/20">
-                $0 Bandwidth
-              </span>
+
+              <div className="rounded-2xl overflow-hidden mb-4 border border-neutral-200 dark:border-white/[0.06] bg-neutral-200/50 dark:bg-black/50">
+                <VisualSanchaya />
+              </div>
+
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
+                Serverless peer-to-peer file transfer over WebRTC DataChannels with chunked flow control, direct browser streaming, and zero cloud storage bills.
+              </p>
             </div>
 
-            <div className="rounded-2xl overflow-hidden mb-4 border border-neutral-200 dark:border-white/[0.06] bg-neutral-200/50 dark:bg-black/50">
-              <VisualSanchaya />
-            </div>
-
-            <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Serverless peer-to-peer file transfer over WebRTC DataChannels with chunked flow control, direct browser streaming, and zero cloud storage bills.
-            </p>
-
-            <div className="flex items-center justify-between pt-4 mt-4 border-t border-neutral-200 dark:border-white/[0.06] text-xs font-mono text-neutral-500 dark:text-neutral-400">
+            <div className="flex items-center justify-between pt-4 mt-auto border-t border-neutral-200 dark:border-white/[0.06] text-xs font-mono text-neutral-500 dark:text-neutral-400">
               <span>WebRTC • Socket.IO • Node.js</span>
               <span className="inline-flex items-center gap-1 text-neutral-800 dark:text-white group-hover:translate-x-0.5 transition-transform">
                 Read Teardown <ArrowUpRight className="w-3.5 h-3.5" />
@@ -195,31 +201,33 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
               sound.playPop(580, 0.04);
               onOpenContact();
             }}
-            className="group rounded-3xl bg-neutral-100 dark:bg-neutral-900/90 border border-neutral-200 dark:border-white/[0.08] p-5 sm:p-6 hover:shadow-xl hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-300 cursor-pointer"
+            className="group rounded-3xl bg-neutral-100 dark:bg-neutral-900/90 border border-neutral-200 dark:border-white/[0.08] p-5 sm:p-6 hover:shadow-xl hover:border-neutral-300 dark:hover:border-white/20 transition-all duration-300 cursor-pointer flex flex-col justify-between h-full"
           >
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h3 className="text-lg font-bold text-neutral-900 dark:text-white tracking-tight group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
-                  Smart Parking System
-                </h3>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                  Techrover Solutions • 16 Properties
-                </p>
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h3 className="text-lg font-bold text-neutral-900 dark:text-white tracking-tight group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                    Smart Parking System
+                  </h3>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    Techrover Solutions • 16 Properties
+                  </p>
+                </div>
+                <span className="text-xs font-mono font-bold text-amber-600 dark:text-amber-400 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 shrink-0">
+                  -70% Manpower
+                </span>
               </div>
-              <span className="text-xs font-mono font-bold text-amber-600 dark:text-amber-400 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20">
-                -70% Manpower
-              </span>
+
+              <div className="rounded-2xl overflow-hidden mb-4 border border-neutral-200 dark:border-white/[0.06] bg-neutral-200/50 dark:bg-black/50">
+                <VisualAutoOps />
+              </div>
+
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
+                Automated digital payment parking architecture across 16 hotel properties, replacing manual cash collection with automated online validation.
+              </p>
             </div>
 
-            <div className="rounded-2xl overflow-hidden mb-4 border border-neutral-200 dark:border-white/[0.06] bg-neutral-200/50 dark:bg-black/50">
-              <VisualAutoOps />
-            </div>
-
-            <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Automated digital payment parking architecture across 16 hotel properties, replacing manual cash collection with automated online validation.
-            </p>
-
-            <div className="flex items-center justify-between pt-4 mt-4 border-t border-neutral-200 dark:border-white/[0.06] text-xs font-mono text-neutral-500 dark:text-neutral-400">
+            <div className="flex items-center justify-between pt-4 mt-auto border-t border-neutral-200 dark:border-white/[0.06] text-xs font-mono text-neutral-500 dark:text-neutral-400">
               <span>Node.js • Express • PostgreSQL</span>
               <span className="inline-flex items-center gap-1 text-neutral-800 dark:text-white group-hover:translate-x-0.5 transition-transform">
                 Get In Touch <ArrowUpRight className="w-3.5 h-3.5" />
