@@ -7,6 +7,13 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      screens: {
+        'xs': '420px',
+        '3xl': '1920px',
+        '4xl': '2560px',
+        '5xl': '3440px',
+        '6xl': '3840px',
+      },
       colors: {
         apple: {
           bg: '#0A0A0A',

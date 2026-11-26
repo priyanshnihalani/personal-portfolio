@@ -124,17 +124,17 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
   };
 
   return (
-    <div className="w-full max-w-[1720px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-8 sm:py-14 animate-editorial-fade">
+    <div className="w-full max-w-[1720px] 2xl:max-w-[1920px] 3xl:max-w-[2400px] 4xl:max-w-[3000px] 5xl:max-w-[3400px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 3xl:px-28 4xl:px-36 py-8 sm:py-14 animate-editorial-fade">
       
       {/* Top Header */}
       <section className="mb-12 border-b border-neutral-200 dark:border-white/[0.08] pb-8">
-        <div className="text-xs font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 mb-2">
+        <div className="text-xs 3xl:text-sm font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 mb-2">
           WRITING // TECHNICAL TEARDOWNS
         </div>
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-neutral-900 dark:text-white font-sans">
+        <h1 className="text-4xl sm:text-6xl lg:text-7xl 3xl:text-8xl 4xl:text-9xl font-bold tracking-tight text-neutral-900 dark:text-white font-sans">
           Engineering Case Studies
         </h1>
-        <p className="text-base text-neutral-500 dark:text-neutral-400 mt-3 max-w-3xl">
+        <p className="text-base 3xl:text-lg 4xl:text-xl text-neutral-500 dark:text-neutral-400 mt-3 max-w-3xl 3xl:max-w-5xl">
           Deep-dive architecture breakdowns of production software systems, database transactions, real-time networking, and live interactive benchmarks.
         </p>
       </section>
@@ -469,7 +469,7 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
 
         {/* Giant Bottom Typography */}
         <div className="w-full text-center overflow-hidden select-none pt-4">
-          <div className="text-6xl sm:text-8xl md:text-9xl lg:text-[140px] xl:text-[185px] 2xl:text-[225px] font-black tracking-tighter text-neutral-900 dark:text-white uppercase leading-none opacity-90 hover:opacity-100 transition-opacity">
+          <div className="text-6xl sm:text-8xl md:text-9xl lg:text-[140px] xl:text-[185px] 2xl:text-[225px] 3xl:text-[280px] 4xl:text-[340px] 5xl:text-[400px] font-black tracking-tighter text-neutral-900 dark:text-white uppercase leading-none opacity-90 hover:opacity-100 transition-opacity whitespace-nowrap">
             Priyansh Nihalani
           </div>
         </div>

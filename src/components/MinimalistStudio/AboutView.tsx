@@ -10,27 +10,27 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenContact }) => {
   const [activeCard, setActiveCard] = useState<number | null>(null);
 
   return (
-    <div className="w-full max-w-[1720px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-8 sm:py-14 animate-editorial-fade">
+    <div className="w-full max-w-[1720px] 2xl:max-w-[1920px] 3xl:max-w-[2400px] 4xl:max-w-[3000px] 5xl:max-w-[3400px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 3xl:px-28 4xl:px-36 py-8 sm:py-14 animate-editorial-fade">
       
       {/* ============================================================ */}
       {/* 1. ABOUT HEADER & EDITORIAL STATEMENT (Matching Image 1)     */}
       {/* ============================================================ */}
-      <section className="mb-14">
-        <div className="text-xs font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 mb-4">
+      <section className="mb-14 3xl:mb-20">
+        <div className="text-xs 3xl:text-sm font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 mb-4">
           ABOUT
         </div>
 
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[88px] font-bold text-neutral-900 dark:text-white tracking-tight leading-[1.02] mb-10 font-sans">
+        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[88px] 3xl:text-[104px] 4xl:text-[124px] font-bold text-neutral-900 dark:text-white tracking-tight leading-[1.02] mb-10 font-sans">
           I&apos;m Priyansh, a full stack backend first AI engineer.
         </h1>
 
         {/* Spacious 2-Column Editorial Grid on Wide Displays */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start pt-6 border-t border-neutral-200 dark:border-white/[0.08]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 3xl:gap-24 items-start pt-6 border-t border-neutral-200 dark:border-white/[0.08]">
           <div className="lg:col-span-5 space-y-4">
-            <p className="text-xl sm:text-2xl font-light text-neutral-900 dark:text-neutral-100 leading-snug">
+            <p className="text-xl sm:text-2xl 3xl:text-3xl 4xl:text-4xl font-light text-neutral-900 dark:text-neutral-100 leading-snug">
               Bridging transactional data integrity, low-latency client pipes, and automated pipelines to eliminate manual operational drag.
             </p>
-            <div className="pt-4 flex flex-wrap gap-2 text-xs font-mono text-neutral-500 dark:text-neutral-400">
+            <div className="pt-4 flex flex-wrap gap-2 text-xs 3xl:text-sm font-mono text-neutral-500 dark:text-neutral-400">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-200/60 dark:bg-neutral-900 border border-neutral-300/60 dark:border-white/[0.08]">
                 <Code2 className="w-3.5 h-3.5 text-neutral-600 dark:text-neutral-300" />
                 <span>Full Stack Backend First AI Systems</span>
@@ -361,7 +361,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onOpenContact }) => {
 
         {/* Giant Bottom Typography (Lucas Lima style matching Image 1) */}
         <div className="w-full text-center overflow-hidden select-none pt-4">
-          <div className="text-6xl sm:text-8xl md:text-9xl lg:text-[140px] xl:text-[185px] 2xl:text-[225px] font-black tracking-tighter text-neutral-900 dark:text-white uppercase leading-none opacity-90 hover:opacity-100 transition-opacity">
+          <div className="text-6xl sm:text-8xl md:text-9xl lg:text-[140px] xl:text-[185px] 2xl:text-[225px] 3xl:text-[280px] 4xl:text-[340px] 5xl:text-[400px] font-black tracking-tighter text-neutral-900 dark:text-white uppercase leading-none opacity-90 hover:opacity-100 transition-opacity whitespace-nowrap">
             Priyansh Nihalani
           </div>
         </div>

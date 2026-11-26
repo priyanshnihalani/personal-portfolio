@@ -52,8 +52,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full pt-4 sm:pt-6 pb-4 select-none px-4 sm:px-8 lg:px-12 xl:px-16">
-      <div className="w-full max-w-[1720px] 2xl:max-w-[1800px] mx-auto flex items-center justify-between gap-4 flex-wrap">
+    <header className="sticky top-0 z-50 w-full pt-4 sm:pt-6 pb-4 select-none px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 3xl:px-28 4xl:px-36">
+      <div className="w-full max-w-[1720px] 2xl:max-w-[1920px] 3xl:max-w-[2400px] 4xl:max-w-[3000px] 5xl:max-w-[3400px] mx-auto flex items-center justify-between gap-4 flex-wrap">
         
         {/* Left Navigation Pills */}
         <nav className="flex items-center gap-1 sm:gap-1.5 p-1 rounded-full bg-neutral-200/60 dark:bg-neutral-900/80 backdrop-blur-xl border border-neutral-300/60 dark:border-white/[0.08] text-xs font-medium text-neutral-600 dark:text-neutral-400 shadow-sm transition-colors">
