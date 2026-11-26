@@ -46,8 +46,8 @@ export const VisualAutoOps: React.FC = () => {
                 <span className="text-xs font-bold text-white block leading-none truncate">
                   Fleet Attendant Logs
                 </span>
-                <span className="text-[10px] text-neutral-400 font-mono truncate block">
-                  Socket.IO Multi-Tenant Engine
+                <span className="text-[10px] text-neutral-400 font-mono block">
+                  Socket.IO • Multi-Tenant
                 </span>
               </div>
             </div>
@@ -59,15 +59,15 @@ export const VisualAutoOps: React.FC = () => {
           {/* Real-time property events */}
           <div className="space-y-1.5 pt-1 text-[11px] font-mono">
             <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04] gap-2">
-              <span className="text-neutral-200 truncate">Prop #01 (Grand)</span>
+              <span className="text-neutral-200">Hotel #01 (Grand)</span>
               <span className="text-emerald-400 font-medium shrink-0 whitespace-nowrap">412 Check-ins • QR ✓</span>
             </div>
             <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04] gap-2">
-              <span className="text-neutral-200 truncate">Prop #04 (Hyatt)</span>
+              <span className="text-neutral-200">Hotel #04 (Hyatt)</span>
               <span className="text-emerald-400 font-medium shrink-0 whitespace-nowrap">328 Check-ins • Fast-Pass ✓</span>
             </div>
             <div className="flex items-center justify-between p-1.5 rounded bg-black/40 border border-white/[0.04] gap-2">
-              <span className="text-neutral-200 truncate">Prop #12 (Radisson)</span>
+              <span className="text-neutral-200">Hotel #12 (Radisson)</span>
               <span className="text-amber-300 font-medium shrink-0 whitespace-nowrap">294 Check-ins • Cashless ✓</span>
             </div>
           </div>

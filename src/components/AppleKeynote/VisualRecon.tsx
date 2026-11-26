@@ -46,8 +46,8 @@ export const VisualRecon: React.FC = () => {
                 <span className="text-xs font-bold text-white block leading-none truncate">
                   Dual-Ledger Audit
                 </span>
-                <span className="text-[10px] text-neutral-400 font-mono truncate block">
-                  PostgreSQL Core vs Clearinghouse
+                <span className="text-[10px] text-neutral-400 font-mono block">
+                  PostgreSQL • ISO 8583
                 </span>
               </div>
             </div>

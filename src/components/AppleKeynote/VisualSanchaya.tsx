@@ -46,8 +46,8 @@ export const VisualSanchaya: React.FC = () => {
                 <span className="text-xs font-bold text-white block leading-none truncate">
                   DataChannel Stream
                 </span>
-                <span className="text-[10px] text-neutral-400 font-mono truncate block">
-                  RTCDataChannel • SCTP Transport
+                <span className="text-[10px] text-neutral-400 font-mono block">
+                  RTCDataChannel • SCTP
                 </span>
               </div>
             </div>
