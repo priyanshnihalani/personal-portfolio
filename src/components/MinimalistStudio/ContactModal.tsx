@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { sound } from '../../utils/soundEngine';
 import { RESUME_DATA } from '../../data/resumeData';
 import { X, Copy, Check, ArrowDown, ArrowUpRight } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '../Icons';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -13,6 +12,26 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   const [copied, setCopied] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [isSent, setIsSent] = useState(false);
+
+  // Close cleanly on Escape key & lock background scroll while open
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -36,18 +55,29 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-md animate-fadeIn select-none">
-      <div 
-        className="relative w-full max-w-xl rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-white/10 shadow-2xl p-6 sm:p-8 animate-editorial-scale overflow-hidden text-neutral-900 dark:text-white"
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contact-modal-title"
+      onClick={() => {
+        sound.playPop(480, 0.03);
+        onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/55 backdrop-blur-md animate-fadeIn select-none"
+    >
+      <div
+        className="relative w-full max-w-xl rounded-3xl bg-white/95 dark:bg-[#111216]/95 border border-neutral-200 dark:border-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.28)] p-6 sm:p-8 animate-editorial-scale overflow-hidden text-neutral-900 dark:text-white backdrop-blur-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
+          type="button"
           onClick={() => {
             sound.playPop(480, 0.03);
             onClose();
           }}
-          className="absolute top-5 right-5 p-2 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-500 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
+          aria-label="Close contact dialog"
+          className="absolute top-5 right-5 p-2 rounded-full bg-neutral-100 dark:bg-neutral-800/80 text-neutral-500 hover:text-black dark:hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
         >
           <X className="w-4 h-4" />
         </button>
@@ -58,7 +88,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Available for Full Stack Backend First AI Opportunities</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+          <h2 id="contact-modal-title" className="text-2xl sm:text-3xl font-bold tracking-tight">
             Let&apos;s build together.
           </h2>
           <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
@@ -67,7 +97,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
         </div>
 
         {/* Direct Email with Copy */}
-        <div className="p-4 rounded-2xl bg-neutral-100 dark:bg-neutral-800/60 border border-neutral-200 dark:border-white/5 space-y-2 mb-6">
+        <div className="p-4 rounded-2xl bg-neutral-100/80 dark:bg-white/[0.04] border border-neutral-200/80 dark:border-white/[0.06] space-y-2 mb-6">
           <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 block">
             Direct Email
           </span>
@@ -79,8 +109,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               {RESUME_DATA.contact.email}
             </a>
             <button
+              type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-neutral-700 border border-neutral-200 dark:border-white/10 text-xs font-mono transition-all cursor-pointer shadow-sm active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-white/10 text-xs font-mono transition-all cursor-pointer shadow-sm active:scale-95"
             >
               {copied ? (
                 <>
@@ -108,6 +139,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               Priyansh has received your note and will get back to you shortly.
             </p>
             <button
+              type="button"
               onClick={() => {
                 setIsSent(false);
                 setFormState({ name: '', email: '', message: '' });
@@ -126,7 +158,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                 placeholder="Your Name"
                 value={formState.name}
                 onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-white/5 text-xs sm:text-sm text-neutral-900 dark:text-white placeholder-neutral-400 focus:outline-none focus:border-neutral-400 dark:focus:border-white/30"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-100/80 dark:bg-white/[0.04] border border-neutral-200/80 dark:border-white/[0.08] text-xs sm:text-sm text-neutral-900 dark:text-white placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-400/40 dark:focus:ring-white/20 transition-all"
               />
             </div>
             <div>
@@ -136,7 +168,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                 placeholder="Your Email"
                 value={formState.email}
                 onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-white/5 text-xs sm:text-sm text-neutral-900 dark:text-white placeholder-neutral-400 focus:outline-none focus:border-neutral-400 dark:focus:border-white/30"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-100/80 dark:bg-white/[0.04] border border-neutral-200/80 dark:border-white/[0.08] text-xs sm:text-sm text-neutral-900 dark:text-white placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-400/40 dark:focus:ring-white/20 transition-all"
               />
             </div>
             <div>
@@ -146,7 +178,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                 placeholder="Your Message..."
                 value={formState.message}
                 onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-white/5 text-xs sm:text-sm text-neutral-900 dark:text-white placeholder-neutral-400 focus:outline-none focus:border-neutral-400 dark:focus:border-white/30 resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-100/80 dark:bg-white/[0.04] border border-neutral-200/80 dark:border-white/[0.08] text-xs sm:text-sm text-neutral-900 dark:text-white placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-400/40 dark:focus:ring-white/20 resize-none transition-all"
               />
             </div>
             <button
@@ -159,8 +191,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
         )}
 
         {/* Action Bottom Row: Download PDF & Socials */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-neutral-200 dark:border-white/5 text-xs font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-neutral-200/80 dark:border-white/[0.08] text-xs font-mono">
           <button
+            type="button"
             onClick={handleDownloadPdf}
             className="inline-flex items-center gap-1.5 text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white font-semibold cursor-pointer"
           >
@@ -168,22 +201,24 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             <span>Download Official PDF</span>
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <a
               href={RESUME_DATA.contact.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 text-neutral-500 hover:text-black dark:hover:text-white transition-colors"
             >
-              GitHub
+              <span>GitHub</span>
+              <ArrowUpRight className="w-3 h-3" />
             </a>
             <a
               href={RESUME_DATA.contact.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-neutral-500 hover:text-black dark:hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 text-neutral-500 hover:text-black dark:hover:text-white transition-colors"
             >
-              LinkedIn
+              <span>LinkedIn</span>
+              <ArrowUpRight className="w-3 h-3" />
             </a>
           </div>
         </div>

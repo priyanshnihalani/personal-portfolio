@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { sound } from '../../utils/soundEngine';
-import { ArrowLeft, ArrowUpRight, Play, RefreshCw, Radio, Sparkles, Database, Cpu, CheckCircle2, ChevronRight } from 'lucide-react';
+import { Play, RefreshCw, Radio, Sparkles, ChevronRight, Layers } from 'lucide-react';
 import { VisualRecon } from '../AppleKeynote/VisualRecon';
 import { VisualSanchaya } from '../AppleKeynote/VisualSanchaya';
 import { VisualProfiliio } from '../AppleKeynote/VisualProfiliio';
 import { VisualAutoOps } from '../AppleKeynote/VisualAutoOps';
-import { FooterWordmark } from './FooterWordmark';
+import { StudioFooter } from './StudioFooter';
 
 interface WritingViewProps {
   initialArticleIndex?: number;
@@ -17,47 +17,50 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
   const [reconDone, setReconDone] = useState(false);
 
   const [isSimulatingP2P, setIsSimulatingP2P] = useState(false);
-  const [p2pBytes, setP2pBytes] = useState(0);
+  const [p2pProgress, setP2pProgress] = useState(0);
 
   const [isSimulatingAts, setIsSimulatingAts] = useState(false);
-  const [atsScore, setAtsScore] = useState<number | null>(null);
+  const [atsDone, setAtsDone] = useState(false);
 
   const [isSimulatingParking, setIsSimulatingParking] = useState(false);
-  const [parkingSlotsProcessed, setParkingSlotsProcessed] = useState<number | null>(null);
+  const [parkingDone, setParkingDone] = useState(false);
 
   const articles = [
     {
       id: 0,
       number: '01',
-      title: 'From 3–4 Months to 20 Minutes: Automating Enterprise Financial Reconciliation',
+      title: 'From 3–4 Months to 20–30 Minutes: Automating Enterprise Financial Reconciliation',
       readTime: '4 min read',
       date: 'Techrover Solutions • 2026',
       tags: ['PostgreSQL', 'Redis', 'Message Queues', 'React.js'],
-      metric: '99% Faster',
+      metric: '-99% Time',
+      pipeline: ['Multi-Format Ingestion', 'Queue Workers', 'Atomic PostgreSQL Match', 'Discrepancy Audit Log'],
       summary: 'How I architected and delivered an automated reconciliation platform end-to-end, replacing months of manual Excel auditing with atomic PostgreSQL validation.',
-      deepDive: 'At Techrover Solutions, financial reconciliation across multiple ledgers was previously a manual, multi-month spreadsheet marathon prone to human error and missed deadlines. By introducing atomic PostgreSQL transactions, partitioned audit logs, and a BullMQ message queue workers pool, incoming transaction streams are now matched deterministically against banking statements in under 30 minutes with zero data corruption.',
+      deepDive: 'At Techrover Solutions, financial reconciliation across multiple ledgers was previously a manual, 3–4 month spreadsheet marathon prone to human error and missed deadlines. By introducing atomic PostgreSQL transactions, structured audit logs, Redis caching, and background message-queue workers, ledger streams are now reconciled deterministically in 20–30 minutes—becoming the team’s primary system of record.',
     },
     {
       id: 1,
       number: '02',
-      title: 'Eliminating Cloud Bandwidth Bills: High-Throughput P2P Streaming over WebRTC',
+      title: 'Eliminating Cloud Bandwidth Bills: Peer-to-Peer Streaming over WebRTC',
       readTime: '3 min read',
       date: 'Sanchaya • Distributed Systems',
       tags: ['WebRTC', 'Socket.IO', 'Node.js', 'STUN/TURN'],
-      metric: '$0 Bandwidth',
-      summary: 'Cutting central servers out of large file transfers using WebRTC DataChannels, chunked backpressure control, and direct browser streaming.',
-      deepDive: 'Traditional cloud storage incurs massive egress fees when distributing multi-gigabyte datasets. Sanchaya removes intermediate cloud servers by brokering an initial SDP handshake via a lightweight Node.js/Socket.IO signaling relay, then immediately switching payload transfer to encrypted WebRTC DataChannels. Backpressure-regulated chunk buffers allow multi-gigabyte transfers directly between peers with zero cloud storage costs.',
+      metric: '$0 Server Cost',
+      pipeline: ['Socket.IO SDP Handshake', 'STUN/TURN NAT Pairing', 'RTCDataChannel SCTP', 'Chunk Backpressure Guard'],
+      summary: 'Cutting central storage servers out of large file transfers using WebRTC DataChannels, adaptive chunked flow control, and direct browser streaming.',
+      deepDive: 'Traditional cloud file sharing incurs heavy storage and egress fees when transferring large datasets. Sanchaya eliminates central payload storage by brokering the initial SDP/ICE handshake through a lightweight Node.js & Socket.IO signaling server, then establishing an encrypted direct browser-to-browser WebRTC DataChannel. Adaptive bufferedAmount backpressure throttling safely streams multi-chunk binaries without overflowing browser memory.',
     },
     {
       id: 2,
       number: '03',
-      title: 'Sub-Second ATS Scoring: Structuring Unstructured Data with Groq API & AWS',
+      title: 'Sub-Second ATS Optimization: Structuring Resumes with Groq API & AWS',
       readTime: '3 min read',
       date: 'Profiliio • Applied GenAI',
       tags: ['Groq API', 'React.js', 'TypeScript', 'Prisma'],
-      metric: '<800ms Latency',
-      summary: 'Using Groq LPU hardware and Llama-3 models to parse and score candidate resumes into deterministic ATS markdown schemas in sub-seconds.',
-      deepDive: 'Standard OpenAI inference often suffers from 3–6 second response latency, ruining the interactivity of live resume feedback. Profiliio leverages Groq LPUs to stream structured Llama-3 JSON schemas in under 800ms. Candidates get immediate sub-second feedback on ATS score gaps, keyword matches, and formatted PDF preview generation.',
+      metric: 'Sub-Second AI',
+      pipeline: ['Target JD Parsing', 'Groq LPU Inference', 'Strict JSON Schema', 'Live ATS & PDF Export'],
+      summary: 'Using Groq LPU hardware to analyze candidate experience, align skills with job descriptions, and swap templates without data re-entry.',
+      deepDive: 'Standard LLM endpoints can lag by several seconds during interactive resume editing. Profiliio pairs Groq LPU acceleration with deterministic JSON schema validation so users get near-instant feedback on keyword gaps and bullet enhancements while dynamically switching between ATS-compliant and modern creative layouts backed by PostgreSQL, Prisma ORM, and AWS CI/CD.',
     },
     {
       id: 3,
@@ -65,10 +68,11 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
       title: 'Automating Hotel Parking Across 16 Properties: Removing Cash Collection Risks',
       readTime: '2 min read',
       date: 'Techrover Solutions • Parking Ops',
-      tags: ['Node.js', 'Express', 'PostgreSQL', 'Payments'],
-      metric: '-70% Manpower',
-      summary: 'Replacing physical cash collection across 16 hotel parking locations with automated digital payment portals and live attendant auditing.',
-      deepDive: 'Operating parking operations across 16 hotel properties involved cash leakages and manual paper receipts. We built a unified payment gateway and vehicle slot verification portal with live attendant audits and automated invoice generation, eliminating cash discrepancy risks and reducing on-site manpower overhead by 70%.',
+      tags: ['Node.js', 'Express', 'PostgreSQL', 'Socket.IO'],
+      metric: '~70% Less Labor',
+      pipeline: ['Online Reservation', 'Digital Payment Check', 'Real-Time Slot Telemetry', 'Attendant Audit Stream'],
+      summary: 'Replacing manual booth bottlenecks and physical cash collection across 16 hotel properties with automated digital payments and live slot telemetry.',
+      deepDive: 'Managing parking across 16 hotel properties previously required heavy on-site booth staffing and carried physical cash reconciliation risk. We architected a multi-tenant online parking reservation and digital validation portal powered by Node.js, Express, PostgreSQL, and real-time Socket.IO slot updates, reducing operational manpower overhead by ~70%.',
     },
   ];
 
@@ -82,44 +86,44 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
       setIsSimulatingRecon(false);
       setReconDone(true);
       sound.playFanfare();
-    }, 1200);
+    }, 1000);
   };
 
   const handleRunP2P = () => {
     sound.playPop(570, 0.05);
     setIsSimulatingP2P(true);
-    setP2pBytes(0);
+    setP2pProgress(0);
     const interval = setInterval(() => {
-      setP2pBytes((prev) => {
-        if (prev >= 1024) {
+      setP2pProgress((prev) => {
+        if (prev >= 100) {
           clearInterval(interval);
           setIsSimulatingP2P(false);
           sound.playFanfare();
-          return 1024;
+          return 100;
         }
-        return prev + 128;
+        return prev + 20;
       });
-    }, 120);
+    }, 140);
   };
 
   const handleRunAts = () => {
     sound.playPop(590, 0.05);
     setIsSimulatingAts(true);
-    setAtsScore(null);
+    setAtsDone(false);
     setTimeout(() => {
       setIsSimulatingAts(false);
-      setAtsScore(98);
+      setAtsDone(true);
       sound.playFanfare();
-    }, 900);
+    }, 800);
   };
 
   const handleRunParking = () => {
     sound.playPop(610, 0.05);
     setIsSimulatingParking(true);
-    setParkingSlotsProcessed(null);
+    setParkingDone(false);
     setTimeout(() => {
       setIsSimulatingParking(false);
-      setParkingSlotsProcessed(16);
+      setParkingDone(true);
       sound.playFanfare();
     }, 850);
   };
@@ -128,46 +132,48 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
     <div className="w-full max-w-[1720px] 2xl:max-w-[1920px] 3xl:max-w-[2400px] 4xl:max-w-[3000px] 5xl:max-w-[3400px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 3xl:px-28 4xl:px-36 py-8 sm:py-14 animate-editorial-fade">
       
       {/* Top Header */}
-      <section className="mb-12 border-b border-neutral-200 dark:border-white/[0.08] pb-8">
-        <div className="text-xs 3xl:text-sm font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 mb-2">
-          WRITING // TECHNICAL TEARDOWNS
+      <section className="mb-12 border-b border-neutral-200/80 dark:border-white/[0.08] pb-8">
+        <div className="flex items-center gap-2 text-xs 3xl:text-sm font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 mb-3">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          <span>WRITING // TECHNICAL TEARDOWNS</span>
         </div>
         <h1 className="text-4xl sm:text-6xl lg:text-7xl 3xl:text-8xl 4xl:text-9xl font-bold tracking-tight text-neutral-900 dark:text-white font-sans">
           Engineering Case Studies
         </h1>
         <p className="text-base 3xl:text-lg 4xl:text-xl text-neutral-500 dark:text-neutral-400 mt-3 max-w-3xl 3xl:max-w-5xl">
-          Deep-dive architecture breakdowns of production software systems, database transactions, real-time networking, and live interactive benchmarks.
+          Architecture breakdowns of production systems, relational database transactions, WebRTC peer-to-peer streaming, and Groq-accelerated GenAI pipelines.
         </p>
       </section>
 
-      {/* Spacious 2-Column Master-Detail Layout on Wide Displays */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-24">
+      {/* Spacious 2-Column Master-Detail Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 3xl:gap-14 items-start mb-24">
         
-        {/* Left Column: Article Selector Cards (lg:col-span-4 xl:col-span-4) */}
-        <div className="lg:col-span-4 xl:col-span-4 space-y-3.5 sticky top-24">
+        {/* Left Column: Article Selector Cards */}
+        <div className="lg:col-span-4 space-y-3.5 lg:sticky lg:top-24">
           <div className="text-xs font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-2">
-            SELECT TEARDOWN
+            SELECT TEARDOWN ({articles.length})
           </div>
           {articles.map((art) => {
             const isSelected = selectedArticle === art.id;
             return (
-              <div
+              <button
                 key={art.id}
+                type="button"
                 onClick={() => {
                   sound.playPop(520, 0.04);
                   setSelectedArticle(art.id);
                 }}
-                className={`p-4 sm:p-5 rounded-2xl border transition-all duration-200 cursor-pointer text-left ${
+                className={`w-full p-4 sm:p-5 rounded-2xl border transition-all duration-200 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
                   isSelected
-                    ? 'bg-neutral-900 text-white dark:bg-white dark:text-black border-neutral-900 dark:border-white shadow-lg'
-                    : 'bg-neutral-100/70 dark:bg-neutral-900/60 text-neutral-800 dark:text-neutral-200 border-neutral-200/80 dark:border-white/[0.06] hover:border-neutral-400 dark:hover:border-white/20'
+                    ? 'bg-neutral-900 text-white dark:bg-white dark:text-black border-neutral-900 dark:border-white shadow-xl'
+                    : 'studio-card bg-white/85 dark:bg-[#111216]/90 text-neutral-800 dark:text-neutral-200 border-neutral-200/90 dark:border-white/[0.07] hover:border-neutral-400 dark:hover:border-white/25'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <span className={`text-xs font-mono font-bold ${isSelected ? 'opacity-80' : 'text-neutral-400'}`}>
                     {art.number} // {art.readTime}
                   </span>
-                  <span className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full ${
+                  <span className={`text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full ${
                     isSelected
                       ? 'bg-white/20 dark:bg-black/10'
                       : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
@@ -185,19 +191,19 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
                 </p>
 
                 <div className="flex items-center justify-between mt-3 pt-3 border-t border-current/10 text-xs font-mono">
-                  <span>{art.date.split('•')[0]}</span>
+                  <span>{art.date.split('•')[0].trim()}</span>
                   <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? 'translate-x-1' : ''}`} />
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>
 
-        {/* Right Column: Detailed Article Body with Interactive Simulator (lg:col-span-8 xl:col-span-8) */}
-        <article className="lg:col-span-8 xl:col-span-8 bg-neutral-100/80 dark:bg-neutral-900/70 border border-neutral-200/90 dark:border-white/[0.08] p-6 sm:p-10 lg:p-12 rounded-3xl shadow-xl space-y-8">
+        {/* Right Column: Detailed Article Body with Interactive Pipeline */}
+        <article className="lg:col-span-8 studio-card bg-white/90 dark:bg-[#111216]/90 border border-neutral-200/90 dark:border-white/[0.08] p-6 sm:p-10 lg:p-12 rounded-3xl space-y-8">
           
           {/* Article Meta Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 dark:border-white/[0.08] pb-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200/80 dark:border-white/[0.08] pb-6">
             <div className="flex items-center gap-3">
               <span className="text-base font-mono font-bold text-neutral-900 dark:text-white">
                 {current.number}
@@ -212,7 +218,7 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
               {current.tags.map((t) => (
                 <span
                   key={t}
-                  className="text-xs font-mono px-3 py-1 rounded-full bg-neutral-200/80 dark:bg-white/[0.06] text-neutral-700 dark:text-neutral-300 border border-neutral-300/40 dark:border-white/[0.04]"
+                  className="text-xs font-mono px-3 py-1 rounded-full bg-neutral-100 dark:bg-white/[0.06] text-neutral-700 dark:text-neutral-300 border border-neutral-200/70 dark:border-white/[0.06]"
                 >
                   {t}
                 </span>
@@ -221,12 +227,32 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
           </div>
 
           {/* Title */}
-          <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-black text-neutral-900 dark:text-white tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-black text-neutral-900 dark:text-white tracking-tight leading-tight">
             {current.title}
           </h2>
 
+          {/* Architecture Flow Strip */}
+          <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-black/40 border border-neutral-200/80 dark:border-white/[0.06]">
+            <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-neutral-400 mb-2.5">
+              <Layers className="w-3.5 h-3.5" />
+              <span>System Data Flow</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+              {current.pipeline.map((step, idx) => (
+                <React.Fragment key={step}>
+                  <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-white/[0.08] text-neutral-800 dark:text-neutral-200 font-medium shadow-sm">
+                    {step}
+                  </span>
+                  {idx < current.pipeline.length - 1 && (
+                    <span className="text-neutral-400">→</span>
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+
           {/* Deep Dive Summary */}
-          <div className="p-5 rounded-2xl bg-white dark:bg-black/40 border border-neutral-200/80 dark:border-white/[0.06] space-y-3">
+          <div className="p-5 sm:p-6 rounded-2xl bg-neutral-50/80 dark:bg-black/40 border border-neutral-200/80 dark:border-white/[0.06] space-y-2.5">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
               EXECUTIVE SUMMARY
             </span>
@@ -241,43 +267,44 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
 
           {/* Interactive Simulator: Chapter 01 (Reconciliation) */}
           {selectedArticle === 0 && (
-            <div className="rounded-2xl border border-neutral-200 dark:border-white/[0.08] p-6 sm:p-8 bg-white dark:bg-black/60 space-y-5">
+            <div className="rounded-2xl border border-neutral-200/90 dark:border-white/[0.08] p-5 sm:p-7 bg-neutral-50/80 dark:bg-black/50 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-                    INTERACTIVE BATCH BENCHMARK
+                    PIPELINE WALKTHROUGH
                   </span>
                   <h3 className="text-lg font-bold text-neutral-900 dark:text-white">
-                    Run 10,000 Transaction Reconciliation Test
+                    Simulate Dual-Ledger Audit Pipeline
                   </h3>
                 </div>
 
                 <button
+                  type="button"
                   onClick={handleRunRecon}
                   disabled={isSimulatingRecon}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-black font-bold text-xs tracking-tight hover:scale-105 active:scale-95 disabled:opacity-50 transition-all cursor-pointer shadow-md shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-black font-bold text-xs tracking-tight hover:scale-[1.03] active:scale-95 disabled:opacity-50 transition-all cursor-pointer shadow-md shrink-0"
                 >
                   {isSimulatingRecon ? (
                     <>
                       <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                      <span>Processing Batch...</span>
+                      <span>Reconciling Ledgers...</span>
                     </>
                   ) : (
                     <>
                       <Play className="w-3.5 h-3.5 fill-current" />
-                      <span>Run Batch Test</span>
+                      <span>Run Pipeline Demo</span>
                     </>
                   )}
                 </button>
               </div>
 
-              <div className="rounded-xl overflow-hidden pt-2">
+              <div className="rounded-xl overflow-hidden">
                 <VisualRecon />
               </div>
 
               {reconDone && (
                 <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs sm:text-sm font-mono text-emerald-700 dark:text-emerald-300">
-                  ✓ 10,000 transaction records verified in 342ms. 9,988 matched cleanly, 12 discrepancies flagged. Process duration: &lt;30 minutes (slashed 99% from 3–4 months).
+                  ✓ Dual-ledger validation completed: bank feeds &amp; PostgreSQL core ledgers aligned cleanly with automated discrepancy flagging (3–4 month manual Excel audit cut to 20–30 minutes).
                 </div>
               )}
             </div>
@@ -285,43 +312,44 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
 
           {/* Interactive Simulator: Chapter 02 (Sanchaya P2P) */}
           {selectedArticle === 1 && (
-            <div className="rounded-2xl border border-neutral-200 dark:border-white/[0.08] p-6 sm:p-8 bg-white dark:bg-black/60 space-y-5">
+            <div className="rounded-2xl border border-neutral-200/90 dark:border-white/[0.08] p-5 sm:p-7 bg-neutral-50/80 dark:bg-black/50 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="text-xs font-mono font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
-                    WEBRTC DATACHANNEL TEST
+                  <span className="text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">
+                    WEBRTC DATACHANNEL WALKTHROUGH
                   </span>
                   <h3 className="text-lg font-bold text-neutral-900 dark:text-white">
-                    Peer-to-Peer Chunk Streaming Test
+                    Direct Peer-to-Peer Chunk Stream Demo
                   </h3>
                 </div>
 
                 <button
+                  type="button"
                   onClick={handleRunP2P}
                   disabled={isSimulatingP2P}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-black font-bold text-xs tracking-tight hover:scale-105 active:scale-95 disabled:opacity-50 transition-all cursor-pointer shadow-md shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-black font-bold text-xs tracking-tight hover:scale-[1.03] active:scale-95 disabled:opacity-50 transition-all cursor-pointer shadow-md shrink-0"
                 >
                   {isSimulatingP2P ? (
                     <>
-                      <Radio className="w-3.5 h-3.5 animate-pulse text-blue-400" />
-                      <span>Streaming Chunks ({p2pBytes} MB)...</span>
+                      <Radio className="w-3.5 h-3.5 animate-pulse text-cyan-400" />
+                      <span>Streaming ({p2pProgress}%)...</span>
                     </>
                   ) : (
                     <>
                       <Play className="w-3.5 h-3.5 fill-current" />
-                      <span>Test Direct Transfer</span>
+                      <span>Simulate Direct Handshake</span>
                     </>
                   )}
                 </button>
               </div>
 
-              <div className="rounded-xl overflow-hidden pt-2">
+              <div className="rounded-xl overflow-hidden">
                 <VisualSanchaya />
               </div>
 
-              {p2pBytes > 0 && (
-                <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs sm:text-sm font-mono text-blue-700 dark:text-blue-300">
-                  Direct peer-to-peer data pipe established: {p2pBytes} MB chunked stream over WebRTC. Zero server bandwidth consumed.
+              {p2pProgress > 0 && (
+                <div className="p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-xs sm:text-sm font-mono text-cyan-700 dark:text-cyan-300">
+                  Direct WebRTC DataChannel active ({p2pProgress}% chunk stream demo): Socket.IO signaling complete, browser-to-browser transfer running with $0 server storage cost.
                 </div>
               )}
             </div>
@@ -329,43 +357,44 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
 
           {/* Interactive Simulator: Chapter 03 (Profiliio Groq ATS) */}
           {selectedArticle === 2 && (
-            <div className="rounded-2xl border border-neutral-200 dark:border-white/[0.08] p-6 sm:p-8 bg-white dark:bg-black/60 space-y-5">
+            <div className="rounded-2xl border border-neutral-200/90 dark:border-white/[0.08] p-5 sm:p-7 bg-neutral-50/80 dark:bg-black/50 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <span className="text-xs font-mono font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider">
-                    GROQ LLM INFERENCE TEST
+                    GROQ LPU INFERENCE WALKTHROUGH
                   </span>
                   <h3 className="text-lg font-bold text-neutral-900 dark:text-white">
-                    Sub-Second ATS Scoring Benchmark
+                    Structured ATS Optimization Demo
                   </h3>
                 </div>
 
                 <button
+                  type="button"
                   onClick={handleRunAts}
                   disabled={isSimulatingAts}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-black font-bold text-xs tracking-tight hover:scale-105 active:scale-95 disabled:opacity-50 transition-all cursor-pointer shadow-md shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-black font-bold text-xs tracking-tight hover:scale-[1.03] active:scale-95 disabled:opacity-50 transition-all cursor-pointer shadow-md shrink-0"
                 >
                   {isSimulatingAts ? (
                     <>
                       <Sparkles className="w-3.5 h-3.5 animate-spin" />
-                      <span>Tokenizing via Groq...</span>
+                      <span>Extracting Schema...</span>
                     </>
                   ) : (
                     <>
                       <Play className="w-3.5 h-3.5 fill-current" />
-                      <span>Run ATS Inference</span>
+                      <span>Run Schema Extraction</span>
                     </>
                   )}
                 </button>
               </div>
 
-              <div className="rounded-xl overflow-hidden pt-2">
+              <div className="rounded-xl overflow-hidden">
                 <VisualProfiliio />
               </div>
 
-              {atsScore && (
+              {atsDone && (
                 <div className="p-4 rounded-xl bg-purple-500/10 border border-purple-500/20 text-xs sm:text-sm font-mono text-purple-700 dark:text-purple-300">
-                  ✓ Inference completed in 642ms. Generated ATS Compliance Score: {atsScore}/100.
+                  ✓ Groq LPU extraction complete: structured ATS JSON schema parsed with live keyword gap alignment and pixel-perfect template sync.
                 </div>
               )}
             </div>
@@ -373,55 +402,56 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
 
           {/* Interactive Simulator: Chapter 04 (Hotel Parking Ops) */}
           {selectedArticle === 3 && (
-            <div className="rounded-2xl border border-neutral-200 dark:border-white/[0.08] p-6 sm:p-8 bg-white dark:bg-black/60 space-y-5">
+            <div className="rounded-2xl border border-neutral-200/90 dark:border-white/[0.08] p-5 sm:p-7 bg-neutral-50/80 dark:bg-black/50 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <span className="text-xs font-mono font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
-                    16-PROPERTY AUDIT SIMULATOR
+                    16-PROPERTY FLEET WALKTHROUGH
                   </span>
                   <h3 className="text-lg font-bold text-neutral-900 dark:text-white">
-                    Automated Digital Parking Settlement Run
+                    Multi-Tenant Parking Telemetry Demo
                   </h3>
                 </div>
 
                 <button
+                  type="button"
                   onClick={handleRunParking}
                   disabled={isSimulatingParking}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-black font-bold text-xs tracking-tight hover:scale-105 active:scale-95 disabled:opacity-50 transition-all cursor-pointer shadow-md shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-black font-bold text-xs tracking-tight hover:scale-[1.03] active:scale-95 disabled:opacity-50 transition-all cursor-pointer shadow-md shrink-0"
                 >
                   {isSimulatingParking ? (
                     <>
                       <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                      <span>Auditing 16 Locations...</span>
+                      <span>Syncing 16 Properties...</span>
                     </>
                   ) : (
                     <>
                       <Play className="w-3.5 h-3.5 fill-current" />
-                      <span>Run Settlement Audit</span>
+                      <span>Run Fleet Sync</span>
                     </>
                   )}
                 </button>
               </div>
 
-              <div className="rounded-xl overflow-hidden pt-2">
+              <div className="rounded-xl overflow-hidden">
                 <VisualAutoOps />
               </div>
 
-              {parkingSlotsProcessed && (
+              {parkingDone && (
                 <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs sm:text-sm font-mono text-amber-700 dark:text-amber-300">
-                  ✓ Audited 16 hotel properties across 4,820 parking sessions. 100% digital cash balance reconciliation confirmed.
+                  ✓ 16 hotel properties synchronized via Socket.IO: automated online validation &amp; cashless checkouts active (~70% manpower reduction).
                 </div>
               )}
             </div>
           )}
 
           {/* Architecture Takeaways */}
-          <div className="space-y-4 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed pt-6 border-t border-neutral-200 dark:border-white/[0.08]">
+          <div className="space-y-3 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed pt-6 border-t border-neutral-200/80 dark:border-white/[0.08]">
             <h4 className="text-lg font-bold text-neutral-900 dark:text-white">
               Production Architecture Takeaways
             </h4>
             <p>
-              When scaling high-volume systems, clean schema constraints and automated validation rules prevent catastrophic manual auditing delays. Decoupling ingestion from processing workers via Redis locks and message queues guarantees system resilience under peak concurrent traffic.
+              When scaling operational systems, strict relational constraints and automated validation pipelines eliminate human verification bottlenecks. Decoupling ingestion from background workers via Redis locks and message queues keeps throughput steady under concurrent load.
             </p>
           </div>
 
@@ -430,47 +460,7 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
       </div>
 
       {/* Bottom Footer */}
-      <footer className="border-t border-neutral-200 dark:border-white/[0.08] pt-8 pb-12">
-        <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-neutral-500 dark:text-neutral-400 mb-12">
-          <div className="flex items-center gap-4">
-            <a
-              href="https://www.linkedin.com/in/priyanshnihalani"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-neutral-900 dark:hover:text-white transition-colors"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://github.com/priyanshnihalani"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-neutral-900 dark:hover:text-white transition-colors"
-            >
-              GitHub
-            </a>
-            <button
-              onClick={() => {
-                sound.playFanfare();
-                window.print();
-              }}
-              className="hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
-            >
-              Resume
-            </button>
-          </div>
-
-          <a
-            href="mailto:priyansh.nihalani@gmail.com"
-            className="hover:text-neutral-900 dark:hover:text-white transition-colors"
-          >
-            priyansh.nihalani@gmail.com
-          </a>
-        </div>
-
-        {/* Giant Bottom Typography (Liquid Full-Width SVG) */}
-        <FooterWordmark />
-      </footer>
+      <StudioFooter />
 
     </div>
   );

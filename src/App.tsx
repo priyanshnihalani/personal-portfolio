@@ -4,6 +4,7 @@ import { ProjectsView } from './components/MinimalistStudio/ProjectsView';
 import { AboutView } from './components/MinimalistStudio/AboutView';
 import { WritingView } from './components/MinimalistStudio/WritingView';
 import { ContactModal } from './components/MinimalistStudio/ContactModal';
+import { FogOverlay } from './components/MinimalistStudio/FogOverlay';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<StudioTab>('projects');
@@ -28,41 +29,46 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#FAFAFC] dark:bg-[#09090B] text-neutral-900 dark:text-white transition-colors duration-300 dot-grid font-sans relative flex flex-col selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-black">
-      
-      {/* Top Pill Navigation Header (With Light/Dark Toggle and Open to Work) */}
-      <Navbar
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-        isDarkMode={isDarkMode}
-        onToggleTheme={() => setIsDarkMode((prev) => !prev)}
-        onOpenContact={() => setContactOpen(true)}
-      />
+    <>
+      <div className="min-h-screen w-full bg-[#FAFAFC] dark:bg-[#09090B] text-neutral-900 dark:text-white transition-colors duration-300 dot-grid font-sans relative flex flex-col selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-black">
+        
+        {/* Top Pill Navigation Header (With Light/Dark Toggle and Open to Work) */}
+        <Navbar
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          isDarkMode={isDarkMode}
+          onToggleTheme={() => setIsDarkMode((prev) => !prev)}
+          onOpenContact={() => setContactOpen(true)}
+        />
 
-      {/* Main Viewport Content Area */}
-      <main className="flex-1 w-full">
-        {activeTab === 'projects' && (
-          <ProjectsView
-            onOpenWriting={handleOpenWriting}
-            onOpenContact={() => setContactOpen(true)}
-          />
-        )}
+        {/* Main Viewport Content Area */}
+        <main className="flex-1 w-full">
+          {activeTab === 'projects' && (
+            <ProjectsView
+              onOpenWriting={handleOpenWriting}
+              onOpenContact={() => setContactOpen(true)}
+            />
+          )}
 
-        {activeTab === 'about' && (
-          <AboutView onOpenContact={() => setContactOpen(true)} />
-        )}
+          {activeTab === 'about' && (
+            <AboutView onOpenContact={() => setContactOpen(true)} />
+          )}
 
-        {activeTab === 'writing' && (
-          <WritingView initialArticleIndex={writingArticleIndex} />
-        )}
-      </main>
+          {activeTab === 'writing' && (
+            <WritingView initialArticleIndex={writingArticleIndex} />
+          )}
+        </main>
 
-      {/* Contact & Executive Dossier Modal (Triggered by 'Open to Work') */}
-      <ContactModal
-        isOpen={contactOpen}
-        onClose={() => setContactOpen(false)}
-      />
-    </div>
+        {/* Contact & Executive Dossier Modal (Triggered by 'Open to Work') */}
+        <ContactModal
+          isOpen={contactOpen}
+          onClose={() => setContactOpen(false)}
+        />
+      </div>
+
+      {/* Separate Front Fog Overlay Div */}
+      <FogOverlay />
+    </>
   );
 }
 
