@@ -7,7 +7,7 @@ export const RESUME_DATA: ResumeData = {
     email: "priyansh.nihalani@gmail.com",
     phone: "",
     location: "",
-    linkedin: "https://www.linkedin.com/in/priyanshnihalani",
+    linkedin: "https://www.linkedin.com/in/priyansh-nihalani/",
     github: "https://github.com/priyanshnihalani"
   },
   summary: "Full Stack Backend First AI Engineer with 1+ year of experience delivering production-grade systems that automate high-volume operations. Experienced in building real-time architectures (Socket.IO, Redis, WebRTC), GenAI-enhanced apps (Groq API, AWS CI/CD), and high-scale operational platforms with 99%+ time savings.",

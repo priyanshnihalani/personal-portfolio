@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Check, Copy, FileDown } from 'lucide-react';
 import { sound } from '../../utils/soundEngine';
+import { RESUME_DATA } from '../../data/resumeData';
 import { FooterWordmark } from './FooterWordmark';
 
 export const StudioFooter: React.FC = () => {
@@ -8,7 +9,7 @@ export const StudioFooter: React.FC = () => {
 
   const handleCopyEmail = (e: React.MouseEvent) => {
     e.preventDefault();
-    navigator.clipboard.writeText('priyansh.nihalani@gmail.com');
+    navigator.clipboard.writeText(RESUME_DATA.contact.email);
     sound.playPing(750, 0.12);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -19,7 +20,7 @@ export const StudioFooter: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-4 text-xs 3xl:text-sm font-mono text-neutral-500 dark:text-neutral-400 mb-10 3xl:mb-14">
         <div className="flex flex-wrap items-center gap-5">
           <a
-            href="https://www.linkedin.com/in/priyanshnihalani"
+            href={RESUME_DATA.contact.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 hover:text-neutral-950 dark:hover:text-white transition-colors group"
@@ -28,7 +29,7 @@ export const StudioFooter: React.FC = () => {
             <ArrowUpRight className="w-3 h-3 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
           </a>
           <a
-            href="https://github.com/priyanshnihalani"
+            href={RESUME_DATA.contact.github}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 hover:text-neutral-950 dark:hover:text-white transition-colors group"
