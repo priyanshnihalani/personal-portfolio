@@ -298,7 +298,7 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
                 </button>
               </div>
 
-              <div className="rounded-xl overflow-hidden">
+              <div className="rounded-xl overflow-hidden border border-neutral-200/80 dark:border-white/[0.07] shadow-md">
                 <VisualRecon />
               </div>
 
@@ -343,7 +343,7 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
                 </button>
               </div>
 
-              <div className="rounded-xl overflow-hidden">
+              <div className="rounded-xl overflow-hidden border border-neutral-200/80 dark:border-white/[0.07] shadow-md">
                 <VisualSanchaya />
               </div>
 
@@ -388,7 +388,7 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
                 </button>
               </div>
 
-              <div className="rounded-xl overflow-hidden">
+              <div className="rounded-xl overflow-hidden border border-neutral-200/80 dark:border-white/[0.07] shadow-md">
                 <VisualProfiliio />
               </div>
 
@@ -433,7 +433,7 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialArticleIndex = 
                 </button>
               </div>
 
-              <div className="rounded-xl overflow-hidden">
+              <div className="rounded-xl overflow-hidden border border-neutral-200/80 dark:border-white/[0.07] shadow-md">
                 <VisualAutoOps />
               </div>
 

@@ -6,6 +6,7 @@ import { VisualSanchaya } from '../AppleKeynote/VisualSanchaya';
 import { VisualProfiliio } from '../AppleKeynote/VisualProfiliio';
 import { VisualAutoOps } from '../AppleKeynote/VisualAutoOps';
 import { StudioFooter } from './StudioFooter';
+import { HeroCharacterStage } from './HeroCharacterStage';
 
 interface ProjectsViewProps {
   onOpenWriting: (chapterIndex?: number) => void;
@@ -23,13 +24,8 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
       {/* 1. GIANT HEADLINE & ARCHITECTURAL HERO                       */}
       {/* ============================================================ */}
       <section id="hero" className="mb-16 3xl:mb-24 border-b border-neutral-200/80 dark:border-white/[0.08] pb-12 3xl:pb-16 scroll-mt-28">
-        <div className="flex items-center gap-2 text-[11px] 3xl:text-xs font-mono uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500 mb-4">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-          <span>Priyansh Nihalani • Systems Portfolio</span>
-        </div>
-
-        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] xl:text-[66px] 2xl:text-[78px] 3xl:text-[96px] 4xl:text-[116px] font-black uppercase tracking-[-0.03em] text-neutral-900 dark:text-white leading-[0.96] select-none text-left w-full break-words transition-all duration-300">
-          FULL STACK BACKEND FIRST AI ENGINEER
+        <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[82px] 2xl:text-[98px] 3xl:text-[118px] 4xl:text-[136px] font-black uppercase tracking-[-0.03em] text-neutral-900 dark:text-white leading-[0.96] select-none text-left w-full break-words transition-all duration-300">
+          BACKEND FIRST AI ENGINEER
         </h1>
 
         <div className="flex flex-wrap items-center justify-between gap-4 mt-5 3xl:mt-8 text-xs 3xl:text-sm font-mono text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
@@ -37,13 +33,36 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
           <span>AVAILABLE FOR FULL-TIME &amp; CONTRACT ROLES</span>
         </div>
 
-        {/* Bio statement with bolded keywords & structured meta table */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 3xl:gap-16 items-start mt-8 pt-8 3xl:mt-12 3xl:pt-12 border-t border-neutral-200/70 dark:border-white/[0.06]">
-          <div className="lg:col-span-8 space-y-6">
+        {/* Bio statement + interactive 3D PBR centerpiece */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 3xl:gap-16 items-center mt-8 pt-8 3xl:mt-12 3xl:pt-12 border-t border-neutral-200/70 dark:border-white/[0.06]">
+          <div className="lg:col-span-7 space-y-6">
             <p className="text-lg sm:text-xl lg:text-2xl 3xl:text-3xl 4xl:text-4xl text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
               Priyansh Nihalani is a <strong className="text-neutral-950 dark:text-white font-semibold">full stack backend first AI engineer</strong> and{' '}
               <strong className="text-neutral-950 dark:text-white font-semibold">systems architect</strong> with a soft spot for eliminating manual operations, and a growing obsession with building <strong className="text-neutral-950 dark:text-white font-semibold">high-throughput real-time systems in code</strong>.
             </p>
+
+            {/* Clean inline metadata strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-neutral-200/70 dark:border-white/[0.06] text-xs font-mono">
+              <div>
+                <span className="text-neutral-400 dark:text-neutral-500 block text-[10px] uppercase tracking-wider mb-1">Focus</span>
+                <span className="text-neutral-900 dark:text-neutral-100 font-medium">Backend &amp; AI</span>
+              </div>
+              <div>
+                <span className="text-neutral-400 dark:text-neutral-500 block text-[10px] uppercase tracking-wider mb-1">Experience</span>
+                <span className="text-neutral-900 dark:text-neutral-100 font-medium">1+ Year</span>
+              </div>
+              <div>
+                <span className="text-neutral-400 dark:text-neutral-500 block text-[10px] uppercase tracking-wider mb-1">Education</span>
+                <span className="text-neutral-900 dark:text-neutral-100 font-medium">BCA (Noble Univ)</span>
+              </div>
+              <div>
+                <span className="text-neutral-400 dark:text-neutral-500 block text-[10px] uppercase tracking-wider mb-1">Status</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-semibold inline-flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  Open for roles
+                </span>
+              </div>
+            </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
@@ -71,26 +90,9 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-4 rounded-2xl bg-white/60 dark:bg-white/[0.02] border border-neutral-200/80 dark:border-white/[0.07] p-4 sm:p-5 space-y-2.5 3xl:space-y-3.5 text-xs sm:text-sm 3xl:text-base 4xl:text-lg font-mono text-neutral-500 dark:text-neutral-400 shadow-sm">
-            <div className="flex justify-between py-1.5 border-b border-neutral-200/60 dark:border-white/[0.05]">
-              <span>Focus</span>
-              <span className="text-neutral-900 dark:text-neutral-100 font-medium">Backend &amp; AI Systems</span>
-            </div>
-            <div className="flex justify-between py-1.5 border-b border-neutral-200/60 dark:border-white/[0.05]">
-              <span>Experience</span>
-              <span className="text-neutral-900 dark:text-neutral-100 font-medium">1+ Year</span>
-            </div>
-            <div className="flex justify-between py-1.5 border-b border-neutral-200/60 dark:border-white/[0.05]">
-              <span>Education</span>
-              <span className="text-neutral-900 dark:text-neutral-100 font-medium">BCA (Noble Univ)</span>
-            </div>
-            <div className="flex justify-between py-1.5">
-              <span>Status</span>
-              <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                Open for roles
-              </span>
-            </div>
+          {/* Interactive 3D Character Avatar & System Stack Showcase */}
+          <div className="lg:col-span-5">
+            <HeroCharacterStage />
           </div>
         </div>
       </section>
@@ -113,12 +115,12 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
               sound.playPop(520, 0.04);
               onOpenWriting(0);
             }}
-            className="group studio-card text-left rounded-3xl bg-white/90 dark:bg-[#111216]/90 border border-neutral-200/90 dark:border-white/[0.08] p-5 sm:p-6 3xl:p-8 4xl:p-10 hover:-translate-y-1 hover:border-emerald-500/40 dark:hover:border-emerald-400/30 transition-all duration-300 cursor-pointer flex flex-col justify-between h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            className="group studio-card text-left w-full rounded-3xl bg-white/90 dark:bg-[#111216]/90 border border-neutral-200/90 dark:border-white/[0.08] p-5 sm:p-6 3xl:p-8 4xl:p-10 hover:-translate-y-1 hover:border-emerald-500/40 dark:hover:border-emerald-400/30 transition-all duration-300 cursor-pointer flex flex-col justify-between h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
           >
             <div className="w-full">
               <div className="flex items-start justify-between gap-3 mb-4 3xl:mb-6">
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5 shadow-sm">
                     <Database className="w-4 h-4" />
                   </div>
                   <div>
@@ -136,9 +138,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
               </div>
 
               <div className="rounded-2xl overflow-hidden mb-4 3xl:mb-6 border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-100 dark:bg-neutral-950 ring-1 ring-black/5 dark:ring-white/[0.04]">
-                <div className="transition-transform duration-500 ease-out group-hover:scale-[1.015]">
-                  <VisualRecon />
-                </div>
+                <VisualRecon />
               </div>
 
               <p className="text-xs sm:text-sm 3xl:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
@@ -162,12 +162,12 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
               sound.playPop(540, 0.04);
               onOpenWriting(2);
             }}
-            className="group studio-card text-left rounded-3xl bg-white/90 dark:bg-[#111216]/90 border border-neutral-200/90 dark:border-white/[0.08] p-5 sm:p-6 3xl:p-8 4xl:p-10 hover:-translate-y-1 hover:border-purple-500/40 dark:hover:border-purple-400/30 transition-all duration-300 cursor-pointer flex flex-col justify-between h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+            className="group studio-card text-left w-full rounded-3xl bg-white/90 dark:bg-[#111216]/90 border border-neutral-200/90 dark:border-white/[0.08] p-5 sm:p-6 3xl:p-8 4xl:p-10 hover:-translate-y-1 hover:border-purple-500/40 dark:hover:border-purple-400/30 transition-all duration-300 cursor-pointer flex flex-col justify-between h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
           >
             <div className="w-full">
               <div className="flex items-start justify-between gap-3 mb-4 3xl:mb-6">
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400 shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400 shrink-0 mt-0.5 shadow-sm">
                     <Sparkles className="w-4 h-4" />
                   </div>
                   <div>
@@ -185,9 +185,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
               </div>
 
               <div className="rounded-2xl overflow-hidden mb-4 3xl:mb-6 border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-100 dark:bg-neutral-950 ring-1 ring-black/5 dark:ring-white/[0.04]">
-                <div className="transition-transform duration-500 ease-out group-hover:scale-[1.015]">
-                  <VisualProfiliio />
-                </div>
+                <VisualProfiliio />
               </div>
 
               <p className="text-xs sm:text-sm 3xl:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
@@ -211,12 +209,12 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
               sound.playPop(560, 0.04);
               onOpenWriting(1);
             }}
-            className="group studio-card text-left rounded-3xl bg-white/90 dark:bg-[#111216]/90 border border-neutral-200/90 dark:border-white/[0.08] p-5 sm:p-6 3xl:p-8 4xl:p-10 hover:-translate-y-1 hover:border-cyan-500/40 dark:hover:border-cyan-400/30 transition-all duration-300 cursor-pointer flex flex-col justify-between h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+            className="group studio-card text-left w-full rounded-3xl bg-white/90 dark:bg-[#111216]/90 border border-neutral-200/90 dark:border-white/[0.08] p-5 sm:p-6 3xl:p-8 4xl:p-10 hover:-translate-y-1 hover:border-cyan-500/40 dark:hover:border-cyan-400/30 transition-all duration-300 cursor-pointer flex flex-col justify-between h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
           >
             <div className="w-full">
               <div className="flex items-start justify-between gap-3 mb-4 3xl:mb-6">
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5 shadow-sm">
                     <Radio className="w-4 h-4" />
                   </div>
                   <div>
@@ -234,9 +232,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
               </div>
 
               <div className="rounded-2xl overflow-hidden mb-4 3xl:mb-6 border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-100 dark:bg-neutral-950 ring-1 ring-black/5 dark:ring-white/[0.04]">
-                <div className="transition-transform duration-500 ease-out group-hover:scale-[1.015]">
-                  <VisualSanchaya />
-                </div>
+                <VisualSanchaya />
               </div>
 
               <p className="text-xs sm:text-sm 3xl:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
@@ -260,12 +256,12 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
               sound.playPop(580, 0.04);
               onOpenWriting(3);
             }}
-            className="group studio-card text-left rounded-3xl bg-white/90 dark:bg-[#111216]/90 border border-neutral-200/90 dark:border-white/[0.08] p-5 sm:p-6 3xl:p-8 4xl:p-10 hover:-translate-y-1 hover:border-amber-500/40 dark:hover:border-amber-400/30 transition-all duration-300 cursor-pointer flex flex-col justify-between h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+            className="group studio-card text-left w-full rounded-3xl bg-white/90 dark:bg-[#111216]/90 border border-neutral-200/90 dark:border-white/[0.08] p-5 sm:p-6 3xl:p-8 4xl:p-10 hover:-translate-y-1 hover:border-amber-500/40 dark:hover:border-amber-400/30 transition-all duration-300 cursor-pointer flex flex-col justify-between h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
           >
             <div className="w-full">
               <div className="flex items-start justify-between gap-3 mb-4 3xl:mb-6">
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 mt-0.5 shadow-sm">
                     <Building2 className="w-4 h-4" />
                   </div>
                   <div>
@@ -283,9 +279,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
               </div>
 
               <div className="rounded-2xl overflow-hidden mb-4 3xl:mb-6 border border-neutral-200/80 dark:border-white/[0.07] bg-neutral-100 dark:bg-neutral-950 ring-1 ring-black/5 dark:ring-white/[0.04]">
-                <div className="transition-transform duration-500 ease-out group-hover:scale-[1.015]">
-                  <VisualAutoOps />
-                </div>
+                <VisualAutoOps />
               </div>
 
               <p className="text-xs sm:text-sm 3xl:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">

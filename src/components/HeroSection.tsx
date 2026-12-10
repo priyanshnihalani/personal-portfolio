@@ -1,119 +1,120 @@
-import React, { useEffect, useState } from 'react';
-import { sound } from '../utils/soundEngine';
+import React, { Suspense, lazy } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { FeaturedProject } from '../data/portfolioData';
 
-interface SlicedTextLineProps {
-  text: string;
-  delay: string;
-  className?: string;
-  color?: string;
+const ObsidianGelSculpture = lazy(() => import('./ObsidianGelSculpture'));
+
+interface HeroSectionProps {
+  projects: FeaturedProject[];
+  activeIndex: number;
+  onPrev: () => void;
+  onNext: () => void;
+  onSelectProject: (index: number) => void;
 }
 
-const SlicedTextLine: React.FC<SlicedTextLineProps> = ({
-  text,
-  delay,
-  className = '',
-  color = 'text-white',
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  projects,
+  activeIndex,
+  onPrev,
+  onNext,
+  onSelectProject,
 }) => {
-  const [isHovered, setIsHovered] = useState(false);
+  const activeProject = projects[activeIndex];
 
   return (
-    <div
-      onMouseEnter={() => {
-        sound.playPop(520, 0.04);
-        setIsHovered(true);
-      }}
-      onMouseLeave={() => setIsHovered(false)}
-      className={`relative inline-block w-full text-center group cursor-pointer select-none ${className}`}
+    <section
+      id="top"
+      className="relative min-h-screen w-full bg-[#FAFAFA] pt-20 flex flex-col justify-between overflow-hidden"
     >
-      {/* 1. Ghost Base Text (Maintains accurate natural dimensions & responsiveness) */}
-      <span
-        aria-hidden="true"
-        className={`block opacity-0 pointer-events-none font-black tracking-[-0.04em] uppercase leading-[0.82] ${color}`}
-      >
-        {text}
-      </span>
-
-      {/* 2. Top Half Slice (Slides in from LEFT, displaced -3px up) */}
-      <span
-        aria-hidden="true"
-        style={{
-          clipPath: 'polygon(0% 0%, 100% 0%, 100% 50%, 0% 50%)',
-          animationDelay: delay,
-          transform: isHovered
-            ? 'translate3d(-10px, -6px, 0)'
-            : 'translate3d(0, -3px, 0)',
-        }}
-        className={`absolute inset-0 flex items-center justify-center font-black tracking-[-0.04em] uppercase leading-[0.82] ${color} animate-slice-top transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] will-change-transform`}
-      >
-        {text}
-      </span>
-
-      {/* 3. Bottom Half Slice (Slides in from RIGHT, displaced +3px down) */}
-      <span
-        aria-hidden="true"
-        style={{
-          clipPath: 'polygon(0% 50%, 100% 50%, 100% 100%, 0% 100%)',
-          animationDelay: delay,
-          transform: isHovered
-            ? 'translate3d(10px, 6px, 0)'
-            : 'translate3d(0, 3px, 0)',
-        }}
-        className={`absolute inset-0 flex items-center justify-center font-black tracking-[-0.04em] uppercase leading-[0.82] ${color} animate-slice-bottom transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] will-change-transform`}
-      >
-        {text}
-      </span>
-
-      {/* Screen reader text for accessibility */}
-      <span className="sr-only">{text}</span>
-    </div>
-  );
-};
-
-export const HeroSection: React.FC = () => {
-  useEffect(() => {
-    // Soft tactile snap sound when kinetic typography locks into place
-    const timer = setTimeout(() => {
-      sound.playPing(720, 0.12);
-    }, 750);
-    return () => clearTimeout(timer);
-  }, []);
-
-  return (
-    <section className="h-screen w-full bg-[#0A0A0A] text-white flex flex-col justify-center items-center overflow-hidden select-none px-4 relative">
-      {/* Background ambient lighting vignette */}
-      <div className="absolute inset-0 bg-radial-gradient from-white/[0.04] via-transparent to-transparent pointer-events-none" />
-
-      {/* Architectural Brutalist Crosshairs & Coordinates */}
-      <div className="absolute top-6 left-6 text-[11px] font-mono text-white/30 tracking-widest pointer-events-none hidden sm:block">
-        + 21°31&apos;N 70°28&apos;E // BANTVA
-      </div>
-      <div className="absolute top-6 right-6 text-[11px] font-mono text-white/30 tracking-widest pointer-events-none hidden sm:block">
-        [ STENCIL_JOINT // v2.4 ] +
+      {/* Centerpiece Interactive 3D WebGL Sculpture:
+          Fluid upper stage on phones & tablets (< xl) so text never overlaps;
+          full-bleed background stage on wide laptops/desktops (xl+) */}
+      <div className="relative flex-1 min-h-[280px] max-h-[54vh] xl:max-h-none xl:h-auto xl:flex-none xl:absolute xl:inset-0 xl:top-16 xl:bottom-12 flex items-center justify-center z-10 pointer-events-auto">
+        <div className="w-full h-full max-w-[1100px] 3xl:max-w-[1400px] 5xl:max-w-[1750px] max-h-[820px] 3xl:max-h-[1040px]">
+          <Suspense
+            fallback={
+              <div
+                className="w-full h-full flex items-center justify-center"
+                aria-hidden="true"
+              >
+                <div className="w-40 h-40 sm:w-56 sm:h-56 rounded-full bg-black/[0.04] animate-pulse" />
+              </div>
+            }
+          >
+            <ObsidianGelSculpture shaderParams={activeProject.shaderParams} />
+          </Suspense>
+        </div>
       </div>
 
-      {/* Main Massive Full-Height Typography */}
-      <div className="w-full h-full flex flex-col justify-center items-center text-center max-w-[96vw] mx-auto z-10">
-        <h1 className="w-full flex flex-col justify-center items-center font-black tracking-[-0.04em] uppercase leading-[0.82] text-[17vw] sm:text-[18vw] md:text-[20vw] lg:text-[21vw]">
-          {/* Word 1: PRIYANSH (Kinetic jointing starts at 100ms) */}
-          <SlicedTextLine
-            text="PRIYANSH"
-            delay="0.1s"
-            color="text-white"
-          />
+      {/* Foreground Layout aligned to fluid container (mobile -> tablet -> 36" ultrawide) */}
+      <div className="relative xl:flex-1 w-full max-w-[1440px] 3xl:max-w-[1720px] 4xl:max-w-[2040px] 5xl:max-w-[2320px] mx-auto px-5 sm:px-8 lg:px-14 3xl:px-20 flex flex-col justify-between pt-2 xl:pt-8 pb-3 pointer-events-none">
+        {/* Control & Dynamic Project Summary */}
+        <div className="relative z-20 xl:my-auto flex justify-start xl:justify-end py-4 xl:py-0">
+          <div className="w-full max-w-[540px] xl:max-w-[320px] 3xl:max-w-[380px] pointer-events-auto flex flex-col gap-4">
+            {/* Pill-shaped Carousel Arrow Buttons */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={onPrev}
+                  aria-label="Previous project spotlight"
+                  className="w-12 h-7 rounded-full border border-black/25 bg-[#FAFAFA]/85 backdrop-blur-sm flex items-center justify-center text-[#141414] hover:border-black/60 hover:bg-black/[0.04] active:scale-95 transition-all"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 stroke-[1.5]" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onNext}
+                  aria-label="Next project spotlight"
+                  className="w-12 h-7 rounded-full border border-black/25 bg-[#FAFAFA]/85 backdrop-blur-sm flex items-center justify-center text-[#141414] hover:border-black/60 hover:bg-black/[0.04] active:scale-95 transition-all"
+                >
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[1.5]" />
+                </button>
+              </div>
 
-          {/* Word 2: NIHALANI (Kinetic jointing starts at 260ms with slight cascade) */}
-          <SlicedTextLine
-            text="NIHALANI"
-            delay="0.26s"
-            color="text-white/95"
-            className="mt-[-0.08em]"
-          />
-        </h1>
+              <a
+                href="#projects"
+                onClick={() => onSelectProject(activeIndex)}
+                className="font-mono text-[11px] 3xl:text-xs tracking-[0.16em] text-[#52525B] hover:text-[#141414] transition-colors"
+              >
+                {activeProject.index} / 0{projects.length}
+              </a>
+            </div>
+
+            {/* Dynamic Active Project Title & Description */}
+            <div key={activeProject.id} className="space-y-1.5 animate-fade-slide-up">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-xs 3xl:text-sm font-semibold tracking-wide uppercase text-[#141414]">
+                  {activeProject.title}
+                </span>
+                <span
+                  className="font-mono text-[11px] 3xl:text-xs font-medium"
+                  style={{ color: activeProject.accentColor }}
+                >
+                  {activeProject.impactMetric}
+                </span>
+              </div>
+              <p className="text-[13.5px] 3xl:text-[15px] leading-[1.55] text-[#52525B] font-normal">
+                {activeProject.description}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Oversized Light-Weight Display Headline with mix-blend-difference on xl+ */}
+        <div className="relative z-20 select-none pt-2 xl:pt-4 xl:mix-blend-difference">
+          <h1
+            key={activeProject.heroHeadline}
+            className="w-full whitespace-nowrap text-[clamp(2.1rem,9.8vw,11.5rem)] font-light tracking-[-0.03em] leading-[0.86] text-[#141414] xl:text-white uppercase animate-fade-slide-up"
+          >
+            {activeProject.heroHeadline}
+          </h1>
+        </div>
       </div>
 
-      {/* Subtle bottom architectural indicator */}
-      <div className="absolute bottom-20 left-1/2 -translate-x-1/2 text-[10px] font-mono text-white/25 uppercase tracking-[0.25em] pointer-events-none">
-        Architectural Full-Stack Systems
+      {/* Signature Broad Bottom Gradient Rule: Teal -> Muted Olive -> Warm Burnt Orange */}
+      <div className="relative z-30 w-full max-w-[1440px] 3xl:max-w-[1720px] 4xl:max-w-[2040px] 5xl:max-w-[2320px] mx-auto px-5 sm:px-8 lg:px-14 3xl:px-20 pb-5 sm:pb-6">
+        <div className="w-full h-4 sm:h-5 lg:h-6 3xl:h-7 gradient-rule" />
       </div>
     </section>
   );
