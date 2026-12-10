@@ -24,12 +24,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="top"
-      className="relative min-h-screen w-full bg-[#FAFAFA] pt-20 flex flex-col justify-between overflow-hidden"
+      className="relative min-h-dvh w-full bg-[#FAFAFA] pt-16 sm:pt-20 flex flex-col justify-between overflow-hidden"
     >
       {/* Centerpiece Interactive 3D WebGL Sculpture:
-          Fluid upper stage on phones & tablets (< xl) so text never overlaps;
+          Fluid upper stage on phones, tablets & small monitors (< xl) so text never overlaps;
           full-bleed background stage on wide laptops/desktops (xl+) */}
-      <div className="relative flex-1 min-h-[280px] max-h-[54vh] xl:max-h-none xl:h-auto xl:flex-none xl:absolute xl:inset-0 xl:top-16 xl:bottom-12 flex items-center justify-center z-10 pointer-events-auto">
+      <div className="relative w-full h-[clamp(200px,42dvh,500px)] sm:h-[clamp(240px,46dvh,560px)] xl:h-auto xl:absolute xl:inset-0 xl:top-16 xl:bottom-12 flex items-center justify-center z-10 pointer-events-auto">
         <div className="w-full h-full max-w-[1100px] 3xl:max-w-[1400px] 5xl:max-w-[1750px] max-h-[820px] 3xl:max-h-[1040px]">
           <Suspense
             fallback={

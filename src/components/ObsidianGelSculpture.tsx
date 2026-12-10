@@ -252,16 +252,29 @@ export const ObsidianGelSculpture: React.FC<ObsidianGelSculptureProps> = ({ shad
       return;
     }
 
-    const width = container.clientWidth || window.innerWidth;
-    const height = container.clientHeight || window.innerHeight;
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const getContainerSize = () => ({
+      width: container.clientWidth || window.innerWidth || 1,
+      height: container.clientHeight || window.innerHeight || 1,
+    });
+
+    const { width, height } = getContainerSize();
+    const domElem = renderer.domElement;
+    domElem.style.width = '100%';
+    domElem.style.height = '100%';
+    domElem.style.display = 'block';
+    domElem.style.touchAction = 'pan-y';
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height, false);
     renderer.setClearColor(0x000000, 0);
-    container.appendChild(renderer.domElement);
+    container.appendChild(domElem);
+
+    const FOV_DEG = 40;
+    const HALF_FOV_TAN = Math.tan((FOV_DEG * Math.PI) / 360);
+    const BOUND_RADIUS = 2.02;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-    camera.position.set(0, 0, 5.4);
+    const camera = new THREE.PerspectiveCamera(FOV_DEG, width / height, 0.1, 100);
 
     // High-subdivision icosahedron for smooth, pole-free organic gel
     const geometry = new THREE.IcosahedronGeometry(1.58, 84);
@@ -286,7 +299,6 @@ export const ObsidianGelSculpture: React.FC<ObsidianGelSculptureProps> = ({ shad
     });
 
     const mesh = new THREE.Mesh(geometry, material);
-    mesh.position.x = window.innerWidth >= 1280 ? -0.28 : 0;
     scene.add(mesh);
 
     // Invisible hit sphere for smooth raycasting
@@ -294,8 +306,29 @@ export const ObsidianGelSculpture: React.FC<ObsidianGelSculptureProps> = ({ shad
       new THREE.SphereGeometry(1.78, 32, 32),
       new THREE.MeshBasicMaterial({ visible: false })
     );
-    hitSphere.position.copy(mesh.position);
     scene.add(hitSphere);
+
+    const updateLayout = (w: number, h: number) => {
+      if (w <= 0 || h <= 0) return;
+      const aspect = Math.max(w / h, 0.25);
+      const vw = window.innerWidth;
+      const offsetX = vw >= 1280 ? (vw < 1440 ? -0.22 : -0.28) : 0;
+
+      const minZForHeight = BOUND_RADIUS / HALF_FOV_TAN;
+      const minZForWidth = (BOUND_RADIUS + Math.abs(offsetX)) / (HALF_FOV_TAN * aspect);
+
+      camera.aspect = aspect;
+      camera.position.set(0, 0, Math.max(5.55, minZForHeight, minZForWidth));
+      camera.updateProjectionMatrix();
+
+      mesh.position.x = offsetX;
+      hitSphere.position.copy(mesh.position);
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h, false);
+    };
+
+    updateLayout(width, height);
 
     const raycaster = new THREE.Raycaster();
     const pointerNDC = new THREE.Vector2(0, 0);
@@ -312,6 +345,7 @@ export const ObsidianGelSculpture: React.FC<ObsidianGelSculptureProps> = ({ shad
 
     const updatePointer = (clientX: number, clientY: number) => {
       const rect = container.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
       pointerNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
       pointerNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
 
@@ -362,7 +396,6 @@ export const ObsidianGelSculpture: React.FC<ObsidianGelSculptureProps> = ({ shad
       targetHoverStrength = 0.0;
     };
 
-    const domElem = renderer.domElement;
     domElem.addEventListener('pointermove', onPointerMove);
     domElem.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointerup', onPointerUp);
@@ -370,15 +403,23 @@ export const ObsidianGelSculpture: React.FC<ObsidianGelSculptureProps> = ({ shad
 
     const handleResize = () => {
       if (!container) return;
-      const w = container.clientWidth || window.innerWidth;
-      const h = container.clientHeight || window.innerHeight;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-      mesh.position.x = window.innerWidth >= 1280 ? -0.28 : 0;
-      hitSphere.position.copy(mesh.position);
+      const { width: w, height: h } = getContainerSize();
+      updateLayout(w, h);
     };
     window.addEventListener('resize', handleResize);
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver((entries) => {
+            const entry = entries[0];
+            if (!entry) return;
+            const { width: w, height: h } = entry.contentRect;
+            if (w > 0 && h > 0) {
+              updateLayout(w, h);
+            }
+          })
+        : null;
+    resizeObserver?.observe(container);
 
     const clock = new THREE.Clock();
     let frameId = 0;
@@ -416,6 +457,7 @@ export const ObsidianGelSculpture: React.FC<ObsidianGelSculptureProps> = ({ shad
 
     return () => {
       cancelAnimationFrame(frameId);
+      resizeObserver?.disconnect();
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('pointerup', onPointerUp);
       domElem.removeEventListener('pointermove', onPointerMove);
@@ -435,7 +477,7 @@ export const ObsidianGelSculpture: React.FC<ObsidianGelSculptureProps> = ({ shad
   if (webglError) {
     return (
       <div className="w-full h-full flex items-center justify-center">
-        <div className="w-72 h-72 rounded-full bg-gradient-to-br from-[#23262B] via-[#141414] to-[#0B0C0D] border border-black/15 shadow-[0_0_80px_rgba(56,142,156,0.2)]" />
+        <div className="w-[min(56vw,42dvh,18rem)] aspect-square rounded-full bg-gradient-to-br from-[#23262B] via-[#141414] to-[#0B0C0D] border border-black/15 shadow-[0_0_80px_rgba(56,142,156,0.2)]" />
       </div>
     );
   }
