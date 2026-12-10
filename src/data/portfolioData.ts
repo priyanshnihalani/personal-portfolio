@@ -95,7 +95,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       'Direct browser-to-browser chunked RTCDataChannel file streaming with ephemeral STUN/TURN signaling—zero server payload storage and zero relay bandwidth cost.',
     stack: ['WebRTC', 'Socket.IO', 'Node.js'],
     accentColor: '#D97324',
-    heroHeadline: 'PRIYANSH',
+    heroHeadline: 'PRIYANSH NIHALANI',
     shaderParams: {
       noiseScale: 1.6,
       ridgeFreq: 29.0,
